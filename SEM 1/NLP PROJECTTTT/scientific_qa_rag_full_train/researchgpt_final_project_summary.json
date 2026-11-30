@@ -1,0 +1,50 @@
+{
+  "project": "ResearchGPT",
+  "description": "Scientific question answering using hybrid retrieval, Cross-Encoder reranking, hybrid context selection, FLAN-T5 generation and NLI-based evidence verification.",
+  "dataset": {
+    "name": "QASPER",
+    "papers": 888,
+    "corpus_papers": 888,
+    "corpus_chunks": 54388,
+    "evaluation_questions": 2593
+  },
+  "retrieval": {
+    "methods_evaluated": 7,
+    "primary_dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "additional_dense_model": "sentence-transformers/all-mpnet-base-v2",
+    "fusion": "Reciprocal Rank Fusion",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  },
+  "generation": {
+    "total_questions": 2593,
+    "generated_answers": 2322,
+    "dataset_unanswerable": 271,
+    "other_statuses": 0,
+    "generation_rate": 0.8954878519089857,
+    "average_selected_sources": 5.462962962962963,
+    "average_context_tokens": 920.7825150732127
+  },
+  "nli_verification": {
+    "questions_evaluated": 2322,
+    "total_claims": 2476,
+    "supported_claims": 1089,
+    "individually_supported_claims": 997,
+    "combined_only_supported_claims": 92,
+    "contradicted_claims": 4,
+    "unsupported_claims": 1383,
+    "claim_support_rate": 0.43982229402261713,
+    "contradiction_rate": 0.0016155088852988692,
+    "unsupported_rate": 0.558562197092084,
+    "citation_coverage": 0.43982229402261713,
+    "total_citation_assignments": 1450,
+    "model": "cross-encoder/nli-deberta-v3-base",
+    "support_threshold": 0.5
+  },
+  "validation": {
+    "overall_status": "FAILED",
+    "total_tests": 102,
+    "passed": 95,
+    "failed": 7
+  },
+  "timestamp": "2026-11-05T13:31:26.552272+00:00"
+}

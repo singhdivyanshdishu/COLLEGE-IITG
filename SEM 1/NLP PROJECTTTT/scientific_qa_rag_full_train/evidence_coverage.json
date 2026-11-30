@@ -1,0 +1,37 @@
+{
+  "total_questions": 2593,
+  "questions_with_answer_references": 2322,
+  "questions_with_extractive_references": 1321,
+  "questions_with_free_form_references": 615,
+  "questions_with_yes_no_references": 398,
+  "questions_with_any_evidence": 2240,
+  "questions_with_text_evidence": 2101,
+  "questions_with_float_evidence": 320,
+  "questions_with_mapped_evidence": 2240,
+  "questions_with_evidence_not_mapped": 0,
+  "unanswerable_questions": 271,
+  "annotator_level_counts": {
+    "free_form": 622,
+    "extractive": 1363,
+    "yes_no": 409,
+    "unanswerable": 281
+  },
+  "question_level_counts": {
+    "free_form": 615,
+    "extractive": 1321,
+    "yes_no": 398,
+    "unanswerable": 278
+  },
+  "annotator_count_distribution": {
+    "2": 82,
+    "1": 2511
+  },
+  "overall_evidence_coverage_pct": 86.39,
+  "evidence_bearing_coverage_pct": 100.0,
+  "evidence_coverage_pct": 86.39,
+  "corpus_papers": 888,
+  "corpus_chunks": 54388,
+  "target_evaluation_questions": 2593,
+  "question_sampling": "disabled; all eligible questions included",
+  "seed": 42
+}

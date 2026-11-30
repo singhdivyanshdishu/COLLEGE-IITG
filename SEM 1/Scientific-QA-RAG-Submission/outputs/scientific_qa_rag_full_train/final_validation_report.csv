@@ -1,0 +1,103 @@
+test,status,detail
+CONFIG available,PASS,
+Full-training output directory,PASS,/kaggle/working/scientific_qa_rag_full_train
+Configured full evaluation question count,PASS,2593
+Full-training corpus paper count,PASS,888
+QASPER dataset available,PASS,
+QASPER contains all 888 papers,PASS,888 papers
+Dataset contains 'id' field,PASS,
+Dataset contains 'title' field,PASS,
+Dataset contains 'abstract' field,PASS,
+Dataset contains 'full_text' field,PASS,
+Dataset contains 'qas' field,PASS,
+All paper IDs are unique,PASS,888 unique IDs
+All papers have IDs,PASS,
+Sample paper has a title,PASS,
+Sample paper has full_text field,PASS,
+Corpus chunks available,PASS,
+"Full corpus contains 54,388 chunks",PASS,54388 chunks
+All chunk IDs are unique,PASS,54388 unique IDs
+All chunks have paper IDs,PASS,
+All chunks have text,PASS,
+All chunks have integer positions,PASS,
+All chunk IDs contain their paper IDs,PASS,
+All 888 papers represented in corpus,PASS,888 represented papers
+Paper-to-chunk mapping available,PASS,
+Paper-to-chunk mapping covers 888 papers,PASS,888 papers
+Paper mapping indices are valid,PASS,54388 mapped chunk indices
+Paper mapping covers corpus chunks,PASS,54388 mapped / 54388 total
+Evaluation questions available,PASS,
+"All 2,593 evaluation questions available",PASS,2593 questions
+"Expected 2,240 evidence-bearing questions",PASS,2240 questions
+All questions have paper IDs,PASS,
+All questions have question text,PASS,
+All questions have question IDs,FAIL,
+Gold evidence indices are sets,PASS,
+Gold evidence indices within corpus bounds,PASS,
+BM25 rankings available,PASS,bm25_results
+BM25 indexes available,PASS,
+"BM25 rankings cover all 2,593 questions",PASS,2593 question rankings
+BM25 sample rankings are non-empty,PASS,
+BM25 results contain chunk_idx,PASS,
+BM25 results contain scores,PASS,
+BM25 results contain ranks,PASS,
+BM25 ranks are sequential,PASS,
+BM25 has 888 paper-specific indexes,PASS,888 indexes
+BM25 indexes use expected structure,PASS,
+MiniLM embeddings available,PASS,dense_embeddings
+MiniLM embeddings have expected shape,PASS,"shape=(54388, 384)"
+MiniLM embeddings are finite,PASS,
+MiniLM embeddings are float32,PASS,float32
+MiniLM rankings available,PASS,dense_results
+MiniLM rankings cover all questions,PASS,2593 rankings
+MPNet embeddings available,FAIL,None
+MPNet rankings available,FAIL,None
+MiniLM RRF available,FAIL,rrf_bm25_minilm_rankings not found
+MPNet RRF available,FAIL,rrf_bm25_mpnet_rankings not found
+MiniLM Cross-Encoder available,FAIL,reranked_bm25_minilm_rankings not found
+MPNet Cross-Encoder available,FAIL,reranked_bm25_mpnet_rankings not found
+Recall@5 implementation,PASS,
+Precision@5 implementation,PASS,
+MRR@5 implementation,PASS,
+nDCG@5 implementation,PASS,
+Empty evidence handling,PASS,
+Empty retrieval handling,PASS,
+Retrieval comparison table available,PASS,
+Comparison table has required metrics,PASS,
+Seven retrieval methods compared,PASS,7 methods
+Comparison table sorted by nDCG@5,PASS,
+"All comparison methods evaluated on 2,593 questions",PASS,
+Generation output file exists,PASS,/kaggle/working/scientific_qa_rag_full_train/grounded_qa_minilm_hybrid_1000.json
+"Generation output contains all 2,593 records",PASS,2593 records
+Generation question indices cover full dataset,PASS,
+Generation records have a status,PASS,
+Generated answers are non-empty,PASS,2322 generated answers
+Generated records contain selected sources,PASS,
+No unexpected generation statuses,PASS,0 unexpected records
+Generation paper IDs match evaluation questions,PASS,
+Full NLI output file exists,PASS,/kaggle/working/scientific_qa_rag_full_train/grounded_qa_minilm_hybrid_1000_nli_full.json
+full_nli_results available,PASS,
+NLI results are non-empty,PASS,2322 eligible answers
+NLI question indices are unique,PASS,
+NLI covers every eligible generation record,PASS,2322 NLI results / 2322 eligible answers
+NLI claims have valid statuses,PASS,
+Saved NLI results have a recognized structure,PASS,2322 saved records
+Saved NLI record count matches in-memory results,PASS,
+NLI final verification report exists,PASS,/kaggle/working/scientific_qa_rag_full_train/nli_final_verification_report.json
+NLI report has summary,PASS,
+NLI report contains claim totals,PASS,
+NLI report claim accounting is consistent,PASS,
+NLI report records expected model,PASS,cross-encoder/nli-deberta-v3-base
+NLI report records support threshold,PASS,
+NLI report question count matches actual results,PASS,
+Report artifact exists: nli_claim_level_verification.csv,PASS,/kaggle/working/scientific_qa_rag_full_train/nli_claim_level_verification.csv
+Report artifact exists: nli_question_level_verification.csv,PASS,/kaggle/working/scientific_qa_rag_full_train/nli_question_level_verification.csv
+Report artifact exists: nli_evidence_score_details.csv,PASS,/kaggle/working/scientific_qa_rag_full_train/nli_evidence_score_details.csv
+Report artifact exists: nli_score_distribution.csv,PASS,/kaggle/working/scientific_qa_rag_full_train/nli_score_distribution.csv
+Report artifact exists: nli_final_verification_report.json,PASS,/kaggle/working/scientific_qa_rag_full_train/nli_final_verification_report.json
+NLI question report is non-empty,PASS,
+NLI question report has unique question indices,PASS,
+NLI question report count matches full NLI results,PASS,
+Pickle serialization,PASS,
+JSON serialization,PASS,
+Random sampling reproducibility,PASS,

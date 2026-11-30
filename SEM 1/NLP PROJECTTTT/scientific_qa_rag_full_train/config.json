@@ -1,0 +1,29 @@
+{
+  "notebook_name": "scientific_qa_rag_kaggle",
+  "dataset_id": "allenai/qasper",
+  "dataset_split": "train",
+  "seed": 42,
+  "chunk_max_tokens": 500,
+  "chunk_overlap_pct": 0.1,
+  "bm25_top_k": 100,
+  "dense_top_k": 100,
+  "candidate_depth": 100,
+  "eval_ks": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "primary_k": 5,
+  "rrf_k0": 60,
+  "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dense_models": [
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "sentence-transformers/all-mpnet-base-v2"
+  ],
+  "dense_adapter": null,
+  "colbert_model": "colbert-ir/colbertv2.0",
+  "smoke_test_papers": null,
+  "full_eval_questions": null,
+  "output_dir": "/kaggle/working/scientific_qa_rag_full_train"
+}

@@ -1,0 +1,93 @@
+======================================================================
+RESEARCHGPT EXECUTION LOG
+======================================================================
+Generated: 2026-11-05T13:31:26.553255+00:00
+Output directory: /kaggle/working/scientific_qa_rag_full_train
+
+DATASET AND CORPUS
+QASPER records: 888
+Corpus papers: 888
+Corpus chunks: 54388
+Evaluation questions: 2593
+
+RETRIEVAL
+Methods evaluated: 7
+
+GENERATION
+total_questions: 2593
+generated_answers: 2322
+dataset_unanswerable: 271
+other_statuses: 0
+generation_rate: 0.8954878519089857
+average_selected_sources: 5.462962962962963
+average_context_tokens: 920.7825150732127
+
+NLI VERIFICATION
+questions_evaluated: 2322
+total_claims: 2476
+supported_claims: 1089
+individually_supported_claims: 997
+combined_only_supported_claims: 92
+contradicted_claims: 4
+unsupported_claims: 1383
+claim_support_rate: 0.43982229402261713
+contradiction_rate: 0.0016155088852988692
+unsupported_rate: 0.558562197092084
+citation_coverage: 0.43982229402261713
+total_citation_assignments: 1450
+model: cross-encoder/nli-deberta-v3-base
+support_threshold: 0.5
+
+VALIDATION
+overall_status: FAILED
+total_tests: 102
+passed: 95
+failed: 7
+
+GENERATED ARTIFACTS
+answer_metrics_minilm_hybrid_1000.csv (142,189 bytes)
+bm25_metrics.pkl (801,017 bytes)
+bm25_rankings.pkl (31,282,258 bytes)
+citation_semantic_review_hybrid_1000.json (136,452 bytes)
+comprehensive_rag_hybrid_metrics.csv (2,521 bytes)
+comprehensive_rag_hybrid_report.json (5,946 bytes)
+config.json (701 bytes)
+corpus_chunks.json (67,423,037 bytes)
+corpus_manifest.json (502 bytes)
+cross_encoder_retrieval_metrics.pkl (1,992 bytes)
+dense_embeddings_minilm.npy (83,540,096 bytes)
+dense_embeddings_minilm_metadata.pkl (248 bytes)
+dense_embeddings_mpnet.npy (167,080,064 bytes)
+dense_embeddings_mpnet_metadata.pkl (249 bytes)
+dense_metrics.pkl (1,037 bytes)
+dense_metrics_mpnet.pkl (1,038 bytes)
+dense_rankings.pkl (37,973,868 bytes)
+dense_rankings_all_mpnet_base_v2.pkl (37,900,323 bytes)
+end_to_end_question_metrics_minilm_hybrid_1000.csv (354,715 bytes)
+end_to_end_summary_minilm_hybrid_1000.json (2,132 bytes)
+environment.json (1,056 bytes)
+evaluation_questions_snapshot.json (359,863 bytes)
+evidence_coverage.json (1,051 bytes)
+final_validation_report.csv (5,351 bytes)
+final_validation_report.json (12,543 bytes)
+generation_results_summary.json (249 bytes)
+generation_status_distribution.csv (53 bytes)
+grounded_qa_minilm_hybrid_1000.json (39,493,264 bytes)
+grounded_qa_minilm_hybrid_1000_checkpoint.json (39,237,838 bytes)
+grounded_qa_minilm_hybrid_1000_nli_full.json (17,781,105 bytes)
+grounded_qa_minilm_hybrid_1000_nli_smoke.json (66,282 bytes)
+nli_claim_level_verification.csv (1,107,827 bytes)
+nli_evidence_score_details.csv (10,599,531 bytes)
+nli_final_verification_report.json (2,978 bytes)
+nli_question_level_verification.csv (312,150 bytes)
+nli_score_distribution.csv (880 bytes)
+reranked_bm25_minilm_rankings.pkl (41,260,198 bytes)
+reranked_bm25_mpnet_rankings.pkl (41,221,635 bytes)
+researchgpt_final_project_summary.json (1,661 bytes)
+retrieval_comparison.png (154,283 bytes)
+retrieval_model_comparison.csv (832 bytes)
+retrieval_model_comparison_summary.json (9,911 bytes)
+retrieval_model_per_question_metrics.json (13,708,156 bytes)
+rrf_bm25_minilm_rankings.pkl (39,636,957 bytes)
+rrf_bm25_mpnet_rankings.pkl (39,598,387 bytes)
+rrf_metrics.pkl (1,188 bytes)

@@ -1,0 +1,93 @@
+{
+  "section": "10D",
+  "title": "NLI-based Evidence Verification",
+  "model": "cross-encoder/nli-deberta-v3-base",
+  "support_threshold": 0.5,
+  "dataset": {
+    "expected_questions": 2593,
+    "nli_questions_evaluated": 2322
+  },
+  "summary": {
+    "questions_evaluated": 2322,
+    "total_claims": 2476,
+    "supported_claims": 1089,
+    "individually_supported_claims": 997,
+    "combined_only_supported_claims": 92,
+    "contradicted_claims": 4,
+    "unsupported_claims": 1383,
+    "claim_support_rate": 0.43982229402261713,
+    "contradiction_rate": 0.0016155088852988692,
+    "unsupported_rate": 0.558562197092084,
+    "citation_coverage": 0.43982229402261713,
+    "claims_with_citations": 1089,
+    "total_citation_assignments": 1450,
+    "mean_claim_support_rate_per_question": 0.4419035314384152,
+    "mean_citation_coverage_per_question": 0.4419035314384152,
+    "support_threshold": 0.5,
+    "nli_model": "cross-encoder/nli-deberta-v3-base"
+  },
+  "verification_status_distribution": {
+    "SUPPORTED": 997,
+    "INSUFFICIENT_EVIDENCE": 1383,
+    "SUPPORTED_BY_COMBINED_EVIDENCE": 92,
+    "CONTRADICTED": 4
+  },
+  "nli_score_distribution": {
+    "entailment": {
+      "count": 13527,
+      "mean": 0.10589592748317439,
+      "median": 0.0007429849356412888,
+      "std": 0.28415433672677043,
+      "min": 2.6028069441963453e-06,
+      "max": 0.9984865188598633,
+      "p25": 0.00020080674585187808,
+      "p75": 0.005843132035806775
+    },
+    "contradiction": {
+      "count": 13527,
+      "mean": 0.1320537097841328,
+      "median": 0.0018667118856683373,
+      "std": 0.3108164289740946,
+      "min": 6.481285709014628e-06,
+      "max": 0.9999717473983765,
+      "p25": 0.0004517766064964235,
+      "p75": 0.015109096188098192
+    },
+    "neutral": {
+      "count": 13527,
+      "mean": 0.7620503627545524,
+      "median": 0.9931342601776123,
+      "std": 0.3908232856418036,
+      "min": 2.3678607249166816e-05,
+      "max": 0.9998288154602051,
+      "p25": 0.6811401844024658,
+      "p75": 0.9984403848648071
+    }
+  },
+  "best_evidence_score_distribution": {
+    "entailment": {
+      "count": 2476,
+      "mean": 0.4056615191002713,
+      "median": 0.0741191878914833,
+      "std": 0.4485909061425422
+    },
+    "contradiction": {
+      "count": 2476,
+      "mean": 0.0574085773904767,
+      "median": 0.0012950598611496389,
+      "std": 0.18712010330872078
+    },
+    "neutral": {
+      "count": 2476,
+      "mean": 0.536929904401942,
+      "median": 0.7249821424484253,
+      "std": 0.4462329909694692
+    }
+  },
+  "outputs": {
+    "claim_level_csv": "/kaggle/working/scientific_qa_rag_full_train/nli_claim_level_verification.csv",
+    "question_level_csv": "/kaggle/working/scientific_qa_rag_full_train/nli_question_level_verification.csv",
+    "evidence_details_csv": "/kaggle/working/scientific_qa_rag_full_train/nli_evidence_score_details.csv",
+    "score_distribution_csv": "/kaggle/working/scientific_qa_rag_full_train/nli_score_distribution.csv"
+  }
+}

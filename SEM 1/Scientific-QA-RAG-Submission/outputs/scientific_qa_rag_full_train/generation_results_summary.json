@@ -1,0 +1,9 @@
+{
+  "total_questions": 2593,
+  "generated_answers": 2322,
+  "dataset_unanswerable": 271,
+  "other_statuses": 0,
+  "generation_rate": 0.8954878519089857,
+  "average_selected_sources": 5.462962962962963,
+  "average_context_tokens": 920.7825150732127
+}

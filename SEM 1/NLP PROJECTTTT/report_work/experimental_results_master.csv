@@ -1,0 +1,175 @@
+# Experimental Results Master Table — ResearchGPT
+
+**All results on QASPER train split unless stated otherwise.**  
+**Sources: retrieval_model_comparison_summary.json, cross_encoder_retrieval_metrics.pkl, rrf_metrics.pkl, dense_metrics.pkl, dense_metrics_mpnet.pkl, bm25_metrics.pkl, end_to_end_summary_minilm_hybrid_1000.json, nli_final_verification_report.json**
+
+---
+
+## Section 1: Retrieval Results (Evidence-Bearing Questions Only)
+
+Subset = 2,240 questions with ≥1 mapped gold chunk. Metrics computed for this subset unless labelled "_all".
+
+| Rank | Method | n_questions | n_evidence_q | Coverage | R@1 | R@3 | R@5 | R@10 | P@5 | MRR@5 | nDCG@5 | Avg_Retrieved | Source |
+|------|--------|------------|--------------|----------|-----|-----|-----|------|-----|-------|--------|---------------|--------|
+| 1 | MiniLM RRF + Cross-Encoder | 2593 | 2240 | 1.00 | 0.2152 | 0.4273 | 0.5440 | 0.7075 | 0.1637 | 0.4209 | 0.4239 | 56.91 | retrieval_model_comparison.csv; cross_encoder_retrieval_metrics.pkl |
+| 2 | MPNet RRF + Cross-Encoder | 2593 | 2240 | 1.00 | 0.2152 | 0.4268 | 0.5436 | 0.7070 | 0.1636 | 0.4208 | 0.4237 | 56.91 | retrieval_model_comparison.csv; cross_encoder_retrieval_metrics.pkl |
+| 3 | BM25 + MiniLM RRF | 2593 | 2240 | 1.00 | 0.1831 | 0.3642 | 0.4786 | 0.6448 | 0.1467 | 0.3745 | 0.3699 | 56.91 | retrieval_model_comparison.csv; rrf_metrics.pkl |
+| 4 | BM25 + MPNet RRF | 2593 | 2240 | 1.00 | 0.1622 | 0.3338 | 0.4465 | 0.6168 | 0.1405 | 0.3487 | 0.3430 | 56.91 | retrieval_model_comparison.csv; rrf_metrics.pkl |
+| 5 | BM25 | 2593 | 2240 | 0.99 | 0.1424 | 0.3158 | 0.4319 | 0.6053 | 0.1296 | 0.3187 | 0.3188 | 36.39 | retrieval_model_comparison.csv; bm25_metrics.pkl |
+| 6 | MiniLM Dense | 2593 | 2240 | 1.00 | 0.1499 | 0.3032 | 0.4057 | 0.5609 | 0.1260 | 0.3149 | 0.3102 | 56.91 | retrieval_model_comparison.csv; dense_metrics.pkl |
+| 7 | MPNet Dense | 2593 | 2240 | 1.00 | 0.0980 | 0.2272 | 0.3194 | 0.4906 | 0.1055 | 0.2448 | 0.2386 | 56.91 | retrieval_model_comparison.csv; dense_metrics_mpnet.pkl |
+
+**Notes:**
+- Coverage 0.99 for BM25 = 26 questions where BM25 returns no positive-score chunks (paper has no matching tokens). All other methods 1.00 because dense retrieval always returns top-k.
+- Avg_Retrieved for BM25 is 36.39 because zero-score chunks are filtered; others get full 100-candidate depth.
+- All evidence-bearing question metrics are averaged over the 2,240 subset only.
+- Sorting is by nDCG@5 on evidence-bearing subset.
+
+---
+
+## Section 2: Retrieval Results (All Questions)
+
+| Method | R@5_all | nDCG@5_all | MRR@5_all | Source |
+|--------|---------|-----------|-----------|--------|
+| MiniLM RRF + Cross-Encoder | 0.4700 | 0.3662 | 0.3636 | retrieval_model_comparison_summary.json |
+| MPNet RRF + Cross-Encoder | 0.4696 | 0.3660 | 0.3635 | retrieval_model_comparison_summary.json |
+| BM25 + MiniLM RRF | 0.4135 | 0.3196 | 0.3235 | retrieval_model_comparison_summary.json |
+| BM25 + MPNet RRF | 0.3858 | 0.2963 | 0.3012 | retrieval_model_comparison_summary.json |
+| BM25 | 0.3731 | 0.2754 | 0.2753 | retrieval_model_comparison_summary.json |
+| MiniLM Dense | 0.3505 | 0.2679 | 0.2720 | retrieval_model_comparison_summary.json |
+| MPNet Dense | 0.2760 | 0.2061 | 0.2114 | retrieval_model_comparison_summary.json |
+
+**Note:** "All questions" includes 353 unanswerable questions that have empty gold evidence sets; they can never contribute to recalls, which depresses these numbers relative to evidence-bearing-only metrics.
+
+---
+
+## Section 3: Cross-Encoder Reranking — Before vs. After
+
+| Branch | Stage | R@5 | nDCG@5 | MRR (full) | Source |
+|--------|-------|-----|--------|------------|--------|
+| MiniLM | RRF (before CE) | 0.4786 | 0.3699 | 0.4086 | cross_encoder_retrieval_metrics.pkl |
+| MiniLM | CE reranking (after) | 0.5440 | 0.4239 | 0.4517 | cross_encoder_retrieval_metrics.pkl |
+| MPNet | RRF (before CE) | 0.4465 | 0.3430 | 0.3847 | cross_encoder_retrieval_metrics.pkl |
+| MPNet | CE reranking (after) | 0.5436 | 0.4237 | 0.4515 | cross_encoder_retrieval_metrics.pkl |
+
+**CE gains (MiniLM branch):** R@5: +0.0654 (+13.7%), nDCG@5: +0.0540 (+14.6%), MRR: +0.0431 (+10.5%)  
+**CE gains (MPNet branch):** R@5: +0.0971 (+21.7%), nDCG@5: +0.0807 (+23.5%), MRR: +0.0668 (+17.4%)  
+**Note:** Gains are descriptive, not statistically tested. MPNet branch gains more from CE reranking — this is consistent with MPNet's weaker dense retrieval benefiting more from a re-scoring stage.
+
+---
+
+## Section 4: Answer Generation Metrics (MiniLM Hybrid Pipeline)
+
+| Metric | Value | n (eval set) | Notes | Source |
+|--------|-------|--------------|-------|--------|
+| Total questions | 2593 | 2593 | All eligible train questions | end_to_end_summary_minilm_hybrid_1000.json |
+| Generated answers | 2322 | — | Status=GENERATED | same |
+| DATASET_UNANSWERABLE | 271 | — | Skipped; model outputs abstention string | same |
+| Generation rate | 0.8955 | — | 2322/2593 | same |
+| Exact Match (EM) | 0.0827 | 2322 | Max EM across references, separately | same |
+| Token F1 | 0.1975 | 2322 | Max F1 across references, separately | same |
+| Avg selected sources | 5.455 | 2322 | From context selection | same |
+| Avg context tokens | 921.37 | 2322 | After MMR selection, budget=1000 | same |
+| Min context tokens | 217 | — | | same |
+| Max context tokens | 1000 | — | = budget | same |
+| Generation runtime | 1214.2 s | — | ~20 min | comprehensive_rag_hybrid_report.json |
+| Avg time/question | 0.468 s | — | | same |
+
+**Reference protocol:** Maximum EM and maximum F1 computed independently across all available annotator references per question. Not joint maximization.
+
+---
+
+## Section 5: Citation Quality
+
+| Metric | Value | Denominator | Notes | Source |
+|--------|-------|-------------|-------|--------|
+| Questions with citations | 59 | 2322 generated | 2.28% citation presence rate | end_to_end_summary_minilm_hybrid_1000.json |
+| Citation presence rate | 0.0228 | 2322 | FLAN-T5-base rarely generates [Cx] markers | same |
+| Answers with all IDs resolved | 59 | 59 cited | 100% of cited answers have all IDs valid | same |
+| Valid citation IDs | 173 | — | All resolved to selected_sources | same |
+| Invalid citation IDs | 0 | — | | same |
+| Citation ID-level validity | 1.0 | 173 | | same |
+| Semantic support verified | False | — | NLI-based; see Section 7 | same |
+
+**Important distinction:** Citation ID validity (ID resolves to a selected source) is NOT the same as semantic support (the cited passage actually supports the claim). Semantic support is assessed via NLI in Section 7.
+
+---
+
+## Section 6: Evidence Coverage (Context Selection Quality)
+
+| Metric | Value | Notes | Source |
+|--------|-------|-------|--------|
+| Questions with gold evidence | 2240 | From 2593 total | comprehensive_rag_hybrid_report.json |
+| Questions with gold evidence in context | 1510 | Gold chunk appeared in selected_sources | same |
+| Selected-context evidence hit rate | 0.6741 | 1510/2240 | same |
+| Mean gold evidence recall | 0.5638 | Avg fraction of gold chunks found in context | same |
+| Full evidence text retention verified | False | Chunk-level match, not text-level | end_to_end_summary_minilm_hybrid_1000.json |
+
+**Note:** Evidence hit rate is chunk-level. A question "hits" if at least one gold chunk appears in the selected context. Mean recall is the fraction of all gold chunks for a question that appear in context.
+
+---
+
+## Section 7: NLI Verification Results
+
+| Metric | Value | Notes | Source |
+|--------|-------|-------|--------|
+| Questions evaluated | 2322 | All generated (non-unanswerable) | nli_final_verification_report.json |
+| Total claims | 2476 | Average ~1.07 claims/answer | same |
+| SUPPORTED (individual) | 997 | Individual passage entailment ≥0.50 | same |
+| SUPPORTED_BY_COMBINED_EVIDENCE | 92 | Combined 2-passage entailment ≥0.50 | same |
+| Total supported | 1089 | 997 + 92 | same |
+| CONTRADICTED | 4 | Contradiction score ≥0.50 and > entailment | same |
+| INSUFFICIENT_EVIDENCE | 1383 | Neither supported nor contradicted | same |
+| Claim support rate | 0.4398 | 1089/2476 | same |
+| Contradiction rate | 0.0016 | 4/2476 | same |
+| Unsupported rate | 0.5585 | 1383/2476 | same |
+| Mean support rate per question | 0.4419 | Avg per-question claim support fraction | same |
+| NLI model | cross-encoder/nli-deberta-v3-base | — | same |
+| Support threshold | 0.50 | Entailment score threshold | same |
+| Max combined passages | 2 | — | notebook Cell 29 |
+
+**NLI score distributions:**
+- All (claim, evidence) pairs: n=13,527; entailment mean=0.106, contradiction mean=0.132, neutral mean=0.762
+- Best evidence per claim: n=2,476; entailment mean=0.406, contradiction mean=0.057, neutral mean=0.537
+- Most pairs are neutral (evidence does not entail or contradict the claim)
+
+---
+
+## Section 8: Historical Baseline Reference (NOT DIRECTLY COMPARABLE)
+
+| Metric | Value | Notes |
+|--------|-------|-------|
+| Questions | 400 | Different sample — NOT comparable to 2593 |
+| Generated | 351 | |
+| EM | 0.0655 | |
+| F1 | 0.1802 | |
+| Citation presence | 0.0225 | |
+| Citation validity (question-level) | 0.7778 | Different from full experiment (1.0) |
+| Evidence hit rate | 0.4023 | Avg context tokens only 295.7 vs 921 |
+| Avg context tokens | 295.685 | Earlier experiment used smaller budget |
+| Source | comprehensive_rag_hybrid_report.json ("historical_baseline_reference") | |
+
+**Explicit caveat (from source):** "comparison_status": "NOT_DIRECTLY_COMPARABLE". The baseline used 400 questions, earlier context budget, and original baseline generation files are unavailable.
+
+---
+
+## Section 9: Pipeline Validation Summary
+
+| Category | Passed | Failed | Notes |
+|----------|--------|--------|-------|
+| Configuration | 4/4 | 0 | |
+| Dataset | 10/10 | 0 | |
+| Corpus | 11/11 | 0 | |
+| Questions/Evidence | 5/6 | 1 | "question IDs" field missing (minor) |
+| BM25 | 10/10 | 0 | |
+| MiniLM dense | 5/5 | 0 | |
+| MPNet dense | 0/2 | 2 | Variable name lookup failure at validation time; data exists in pkl files |
+| RRF | 0/2 | 2 | Same issue — variable name lookup failure |
+| Cross-Encoder | 0/2 | 2 | Same issue |
+| Metrics | 6/6 | 0 | |
+| Generation | 9/9 | 0 | |
+| NLI | 14/14 | 0 | |
+| Serialization/reproducibility | 3/3 | 0 | |
+| **TOTAL** | **95/102** | **7/102** | |
+
+**Source:** final_validation_report.json (Cell 37)

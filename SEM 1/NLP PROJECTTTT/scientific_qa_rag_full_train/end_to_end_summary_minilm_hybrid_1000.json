@@ -1,0 +1,58 @@
+{
+  "experiment": "minilm_hybrid_1000",
+  "experiment_name": "BM25 + MiniLM + RRF + Cross-Encoder + Hybrid Context Selection (1000 tokens)",
+  "retrieval_pipeline": "BM25 + MiniLM + RRF + Cross-Encoder",
+  "generation_model": "google/flan-t5-base",
+  "total_questions": 2593,
+  "generation_runtime_seconds": null,
+  "generation_status_counts": {
+    "GENERATED": 2322,
+    "DATASET_UNANSWERABLE": 271
+  },
+  "answer_evaluation": {
+    "questions_evaluated": 2322,
+    "answerable_questions_with_references": 2322,
+    "exact_match": 0.0827,
+    "token_f1": 0.1975,
+    "reference_protocol": "Maximum EM and maximum token F1 across all available QASPER references, calculated separately."
+  },
+  "citation_evaluation": {
+    "questions_with_citations": 59,
+    "citation_presence_rate": 0.0228,
+    "answers_with_all_citation_ids_resolved": 59,
+    "citation_reference_validity_among_cited": 1.0,
+    "citation_invalid_rate_among_cited": 0.0,
+    "total_valid_citation_ids": 173,
+    "total_invalid_citation_ids": 0,
+    "citation_id_level_validity": 1.0,
+    "semantic_support_automatically_verified": false
+  },
+  "abstention_evaluation": {
+    "dataset_unanswerable_questions": 271,
+    "correct_dataset_abstentions": 271,
+    "dataset_abstention_recall": 1.0,
+    "answerable_questions": 2322,
+    "answerable_questions_abstained": 0,
+    "answerable_abstention_rate": 0.0,
+    "dataset_abstention_is_model_independent": false
+  },
+  "context_evidence_evaluation": {
+    "questions_with_gold_evidence": 2240,
+    "questions_with_gold_evidence_in_selected_context": 1510,
+    "selected_context_evidence_hit_rate": 0.6741,
+    "mean_selected_context_gold_evidence_recall": 0.5638,
+    "measurement_unit": "chunk-level",
+    "full_evidence_text_retention_verified": false
+  },
+  "context_statistics": {
+    "mean_selected_sources": 5.455,
+    "mean_context_tokens": 921.37,
+    "minimum_context_tokens": 217,
+    "maximum_context_tokens": 1000,
+    "configured_context_budget": 1000,
+    "maximum_selected_sources": 6,
+    "refinement_candidate_k": 20,
+    "mmr_lambda": 0.75
+  },
+  "timestamp": "2026-11-05T13:24:59.395596+00:00"
+}

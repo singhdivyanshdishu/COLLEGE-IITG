@@ -1,0 +1,1046 @@
+{
+  "model": "cross-encoder/nli-deberta-v3-base",
+  "support_threshold": 0.5,
+  "contradiction_threshold": 0.5,
+  "max_citations_per_claim": 2,
+  "max_combined_passages": 2,
+  "expected_dataset_questions": 2593,
+  "generation_results_validated": 2593,
+  "smoke_test_size": 10,
+  "questions_checked": 10,
+  "total_claims": 10,
+  "supported_claims": 5,
+  "contradicted_claims": 0,
+  "unsupported_claims": 5,
+  "claim_support_rate": 0.5,
+  "interpretation": [
+    "NLI scores are model outputs, not calibrated probabilities.",
+    "Entailment indicates textual support according to the NLI model, not proof of factual correctness.",
+    "Combined evidence support uses the two highest-ranked individual passages and does not establish that each passage independently supports the claim.",
+    "Question-answer relevance is not independently verified.",
+    "Only a smoke test of generated answers was performed."
+  ],
+  "results": [
+    {
+      "question_idx": 0,
+      "question": "What is the seed lexicon?",
+      "original_answer": "Positive and Negative Words",
+      "claim_count": 1,
+      "supported_claims": 1,
+      "contradicted_claims": 0,
+      "unsupported_claims": 0,
+      "claim_support_rate": 1.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "Positive and Negative Words",
+          "hypothesis": "The answer to 'What is the seed lexicon?' is Positive and Negative Words.",
+          "status": "SUPPORTED",
+          "supporting_citations": [
+            "C6"
+          ],
+          "combined_evidence": {
+            "citation_ids": [
+              "C6",
+              "C2"
+            ],
+            "entailment": 0.7092511057853699,
+            "contradiction": 0.0605241134762764,
+            "neutral": 0.23022480309009552
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C6",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: AL, CA, and CO",
+              "chunk_id": "1909.00694_11_4_0",
+              "entailment": 0.8489230871200562,
+              "contradiction": 0.017406608909368515,
+              "neutral": 0.13367033004760742,
+              "evidence_text": "We constructed our seed lexicon consisting of 15 positive words and 15 negative words, as shown in Section SECREF27. From the corpus of about 100 million sentences, we obtained 1.4 millions event pairs for AL, 41 millions for CA, and 6 millions for CO. We randomly selected subsets of AL event pairs such that positive and negative latter events were equal in size. We also sampled event pairs for each of CA and CO such that it was five times larger than AL. The results are shown in Table TABREF16."
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Proposed Method ::: Discourse Relation-Based Event Pairs",
+              "chunk_id": "1909.00694_4_1_0",
+              "entailment": 0.047135572880506516,
+              "contradiction": 0.024388577789068222,
+              "neutral": 0.9284759163856506,
+              "evidence_text": "The seed lexicon consists of positive and negative predicates. If the predicate of an extracted event is in the seed lexicon and does not involve complex phenomena like negation, we assign the corresponding polarity score ($+1$ for positive events and $-1$ for negative events) to the event. We expect the model to automatically learn complex phenomena through label propagation. Based on the availability of scores and the types of discourse relations, we classify the extracted event pairs into the following three types."
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Appendices ::: Seed Lexicon ::: Positive Words",
+              "chunk_id": "1909.00694_17_0_0",
+              "entailment": 0.02945072576403618,
+              "contradiction": 0.7444552183151245,
+              "neutral": 0.22609402239322662,
+              "evidence_text": "(rejoice),  (be glad),  (be pleasant),  (be happy),  (be impressed),  (be excited),  (feel nostalgic),  (like),  (respect),  (be relieved),  (admire),  (be calm),  (be satisfied),  (be healed), and  (be refreshed)."
+            },
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Appendices ::: Seed Lexicon ::: Negative Words",
+              "chunk_id": "1909.00694_18_0_0",
+              "entailment": 0.0037115667946636677,
+              "contradiction": 0.9818671941757202,
+              "neutral": 0.014421210624277592,
+              "evidence_text": "(get angry),  (be sad),  (be lonely),  (be scared),  (feel anxious),  (be embarrassed),  (hate),  (feel down),  (be bored),  (feel hopeless),  (have a hard time),  (have trouble),  (be depressed),  (be worried), and  (be sorry)."
+            },
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Proposed Method ::: Discourse Relation-Based Event Pairs ::: CO (Concession Pairs)",
+              "chunk_id": "1909.00694_7_0_0",
+              "entailment": 0.0011976278619840741,
+              "contradiction": 0.9962056875228882,
+              "neutral": 0.0025966744869947433,
+              "evidence_text": "The seed lexicon matches neither the former nor the latter event, and their discourse relation type is Concession. We assume the two events have the reversed polarities."
+            },
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_1_0",
+              "entailment": 0.0011889436282217503,
+              "contradiction": 0.9874966144561768,
+              "neutral": 0.011314445175230503,
+              "evidence_text": "Table TABREF23 shows accuracy. As the Random baseline suggests, positive and negative labels were distributed evenly. The Random+Seed baseline made use of the seed lexicon and output the corresponding label (or the reverse of it for negation) if the event's predicate is in the seed lexicon. We can see that the seed lexicon itself had practically no impact on prediction."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "Positive and Negative Words",
+          "status": "SUPPORTED",
+          "citations": [
+            "C6"
+          ]
+        }
+      ]
+    },
+    {
+      "question_idx": 1,
+      "question": "What are the results?",
+      "original_answer": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+      "claim_count": 1,
+      "supported_claims": 1,
+      "contradicted_claims": 0,
+      "unsupported_claims": 0,
+      "claim_support_rate": 1.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+          "hypothesis": "Minimally Supervised Learning of Affective Events Using Discourse Relations.",
+          "status": "SUPPORTED",
+          "supporting_citations": [
+            "C3"
+          ],
+          "combined_evidence": {
+            "citation_ids": [
+              "C3",
+              "C4"
+            ],
+            "entailment": 0.7976685762405396,
+            "contradiction": 0.005789275746792555,
+            "neutral": 0.19654211401939392
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_10_0",
+              "entailment": 0.8878353834152222,
+              "contradiction": 0.0028103271033614874,
+              "neutral": 0.10935427993535995,
+              "evidence_text": "Some examples of model outputs are shown in Table TABREF26. The first two examples suggest that our model successfully learned negation without explicit supervision. Similarly, the next two examples differ only in voice but the model correctly recognized that they had opposite polarities. The last two examples share the predicate “\" (drop) and only the objects are different. The second event “\" (lit. drop one's shoulders) is an idiom that expresses a disappointed feeling. The examples demonstrate that our model correctly learned non-compositional expressions."
+            },
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_7_0",
+              "entailment": 0.4385135769844055,
+              "contradiction": 0.2399643510580063,
+              "neutral": 0.321522057056427,
+              "evidence_text": ". (, )"
+            },
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_5_0",
+              "entailment": 0.08670110255479813,
+              "contradiction": 0.5482785701751709,
+              "neutral": 0.3650203347206116,
+              "evidence_text": "The result of hyperparameter optimization for the BiGRU encoder was as follows:"
+            },
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_9_0",
+              "entailment": 0.03789839148521423,
+              "contradiction": 0.7672200202941895,
+              "neutral": 0.1948816180229187,
+              "evidence_text": "The polarities of the two events were reversed in spite of the Cause relation, and this lowered the value of $lambda _rm CA$."
+            },
+            {
+              "citation_id": "C6",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_2_0",
+              "entailment": 0.00022618949878960848,
+              "contradiction": 0.0002363229577895254,
+              "neutral": 0.9995375871658325,
+              "evidence_text": "The models in the top block performed considerably better than the random baselines. The performance gaps with their (semi-)supervised counterparts, shown in the middle block, were less than 7%. This demonstrates the effectiveness of discourse relation-based label propagation."
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_1_0",
+              "entailment": 6.775795191060752e-05,
+              "contradiction": 0.9993322491645813,
+              "neutral": 0.0005998787237331271,
+              "evidence_text": "Table TABREF23 shows accuracy. As the Random baseline suggests, positive and negative labels were distributed evenly. The Random+Seed baseline made use of the seed lexicon and output the corresponding label (or the reverse of it for negation) if the event's predicate is in the seed lexicon. We can see that the seed lexicon itself had practically no impact on prediction."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+          "status": "SUPPORTED",
+          "citations": [
+            "C3"
+          ]
+        }
+      ]
+    },
+    {
+      "question_idx": 2,
+      "question": "How are relations used to propagate polarity?",
+      "original_answer": "Discourse relations.",
+      "claim_count": 1,
+      "supported_claims": 1,
+      "contradicted_claims": 0,
+      "unsupported_claims": 0,
+      "claim_support_rate": 1.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "Discourse relations",
+          "hypothesis": "The method or explanation is Discourse relations.",
+          "status": "SUPPORTED",
+          "supporting_citations": [
+            "C1",
+            "C2"
+          ],
+          "combined_evidence": {
+            "citation_ids": [
+              "C1",
+              "C2"
+            ],
+            "entailment": 0.02769097313284874,
+            "contradiction": 3.4414853871567175e-05,
+            "neutral": 0.9722745418548584
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Conclusion",
+              "chunk_id": "1909.00694_15_0_0",
+              "entailment": 0.9888315200805664,
+              "contradiction": 0.00015909822832327336,
+              "neutral": 0.011009346693754196,
+              "evidence_text": "In this paper, we proposed to use discourse relations to effectively propagate polarities of affective events from seeds. Experiments show that, even with a minimal amount of supervision, the proposed method performed well."
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Abstract",
+              "chunk_id": "1909.00694_abstract_0",
+              "entailment": 0.9881572127342224,
+              "contradiction": 0.0003256075724493712,
+              "neutral": 0.011517129838466644,
+              "evidence_text": "Recognizing affective events that trigger positive or negative sentiment has a wide range of natural language processing applications but remains a challenging problem mainly because the polarity of an event is not necessarily predictable from its constituent words. In this paper, we propose to propagate affective polarity using discourse relations. Our method is simple and only requires a very small seed lexicon and a large raw corpus. Our experiments using Japanese data show that our method learns affective events effectively without manually labeled data. It also improves supervised learning results when labeled data are small."
+            },
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Figure 1",
+              "chunk_id": "1909.00694_float_0_0",
+              "entailment": 0.00689609395340085,
+              "contradiction": 0.03833942115306854,
+              "neutral": 0.9547645449638367,
+              "evidence_text": "Figure 1: An overview of our method. We focus on pairs of events, the former events and the latter events, which are connected with a discourse relation, CAUSE or CONCESSION. Dropped pronouns are indicated by brackets in English translations. We divide the event pairs into three types: AL, CA, and CO. In AL, the polarity of a latter event is automatically identified as either positive or negative, according to the seed lexicon (the positive word is colored red and the negative word blue). We propagate the latter event’s polarity to the former event. The same polarity as the latter event is used for the discourse relation CAUSE, and the reversed polarity for CONCESSION. In CA and CO, the latter event’s polarity is not known. Depending on the discourse relation, we encourage the two events’ polarities to be the same (CA) or reversed (CO). Details are given in Section 3.2."
+            },
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Related Work",
+              "chunk_id": "1909.00694_1_1_0",
+              "entailment": 0.001934612519107759,
+              "contradiction": 0.9916988611221313,
+              "neutral": 0.006366443820297718,
+              "evidence_text": "Label propagation from seed instances is a common approach to inducing sentiment polarities. While BIBREF5 and BIBREF10 worked on word- and phrase-level polarities, BIBREF0 dealt with event-level polarities. BIBREF5 and BIBREF10 linked instances using co-occurrence information and/or phrase-level coordinations (e.g., “$A$ and $B$” and “$A$ but $"
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Introduction",
+              "chunk_id": "1909.00694_0_2_0",
+              "entailment": 0.0014111845521256328,
+              "contradiction": 0.0005118229892104864,
+              "neutral": 0.9980769157409668,
+              "evidence_text": "In this paper, we propose a simple and effective method for learning affective events that only requires a very small seed lexicon and a large raw corpus. As illustrated in Figure FIGREF1, our key idea is that we can exploit discourse relations BIBREF4 to efficiently propagate polarity from seed predicates that directly report one's emotions (e.g., “to be glad” is positive). Suppose that events $x_1$ are $x_2$ are in the discourse relation of Cause (i.e., $x_1$ causes $x_2$). If the seed lexicon suggests $x_2$ is positive, $x_1$ is also likely to be positive because it triggers the positive emotion. The fact that $x_2$ is known to be negative indicates the negative polarity of $x_1$. Similarly, if $x_1$ and $x_2$ are in the discourse relation of Concession (i.e., $x_2$ in spite of $x_1$), the reverse of $x_2$'s polarity can be propagated to $x_1$. Even if $x_2$'s polarity is not known in advance, we can exploit the tendency of $x_1$ and $x_2$ to be of the same polarity (for Cause) or of the reverse polarity (for Concession) although the heuristic is not exempt from counterexamples. We transform this idea into objective functions and train neural network models that predict the polarity of a given event."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "Discourse relations",
+          "status": "SUPPORTED",
+          "citations": [
+            "C1",
+            "C2"
+          ]
+        }
+      ]
+    },
+    {
+      "question_idx": 3,
+      "question": "How big is the Japanese data?",
+      "original_answer": "0.6 million",
+      "claim_count": 1,
+      "supported_claims": 0,
+      "contradicted_claims": 0,
+      "unsupported_claims": 1,
+      "claim_support_rate": 0.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "0.6 million",
+          "hypothesis": "The method or explanation is 0.6 million.",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "supporting_citations": [],
+          "combined_evidence": {
+            "citation_ids": [
+              "C5",
+              "C6"
+            ],
+            "entailment": 0.011533000506460667,
+            "contradiction": 0.9773328304290771,
+            "neutral": 0.01113416813313961
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_4_0",
+              "entailment": 0.0024176936130970716,
+              "contradiction": 0.995642900466919,
+              "neutral": 0.0019393765833228827,
+              "evidence_text": "Contrary to our expectations, supervised models (ACP) outperformed semi-supervised models (ACP+AL+CA+CO). This suggests that the training set of 0.6 million events is sufficiently large for training the models. For comparison, we trained the models with a subset (6,000 events) of the ACP dataset. As the results shown in Table TABREF24 demonstrate, our method is effective when labeled data are small."
+            },
+            {
+              "citation_id": "C6",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: AL, CA, and CO",
+              "chunk_id": "1909.00694_11_0_0",
+              "entailment": 0.0007703379378654063,
+              "contradiction": 0.017068006098270416,
+              "neutral": 0.9821617603302002,
+              "evidence_text": "As a raw corpus, we used a Japanese web corpus that was compiled through the procedures proposed by BIBREF13. To extract event pairs tagged with discourse relations, we used the Japanese dependency parser KNP and in-house postprocessing scripts BIBREF14. KNP used hand-written rules to segment each sentence into what we conventionally called clauses (mostly consecutive text chunks), each of which contained one main predicate. KNP also identified the discourse relations of event pairs if explicit discourse connectives BIBREF4 such as “” (because) and “” (in spite of) were present. We treated Cause/Reason () and Condition () in the original tagset BIBREF15 as Cause and Concession () as Concession, respectively. Here is an example of event pair extraction."
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Introduction",
+              "chunk_id": "1909.00694_0_3_0",
+              "entailment": 0.0006182302604429424,
+              "contradiction": 0.010499591007828712,
+              "neutral": 0.9888822436332703,
+              "evidence_text": "We trained the models using a Japanese web corpus. Given the minimum amount of supervision, they performed well. In addition, the combination of annotated and unannotated data yielded a gain over a purely supervised baseline when labeled data were small."
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Abstract",
+              "chunk_id": "1909.00694_abstract_0",
+              "entailment": 0.00025310678756795824,
+              "contradiction": 0.004603446926921606,
+              "neutral": 0.9951434135437012,
+              "evidence_text": "Recognizing affective events that trigger positive or negative sentiment has a wide range of natural language processing applications but remains a challenging problem mainly because the polarity of an event is not necessarily predictable from its constituent words. In this paper, we propose to propagate affective polarity using discourse relations. Our method is simple and only requires a very small seed lexicon and a large raw corpus. Our experiments using Japanese data show that our method learns affective events effectively without manually labeled data. It also improves supervised learning results when labeled data are small."
+            },
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: ACP (ACP Corpus)",
+              "chunk_id": "1909.00694_12_0_0",
+              "entailment": 0.0002519451081752777,
+              "contradiction": 0.002588466042652726,
+              "neutral": 0.9971597194671631,
+              "evidence_text": "We used the latest version of the ACP Corpus BIBREF12 for evaluation. It was used for (semi-)supervised training as well. Extracted from Japanese websites using HTML layouts and linguistic patterns, the dataset covered various genres. For example, the following two sentences were labeled positive and negative, respectively:"
+            },
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Appendices ::: Settings of Encoder ::: BERT",
+              "chunk_id": "1909.00694_20_0_0",
+              "entailment": 0.0001245716557605192,
+              "contradiction": 0.9971266388893127,
+              "neutral": 0.0027488009072840214,
+              "evidence_text": "We used a Japanese BERT model pretrained with Japanese Wikipedia. The input sentences were segmented into words by Juman++, and words were broken into subwords by applying BPE BIBREF20. The vocabulary size was 32,000. The maximum length of an input sequence was 128. The number of hidden layers was 12. The dimension of hidden units was 768. The number of self-attention heads was 12. The optimizer was Adam BIBREF19. The mini-batch size was 32. We ran 1 epoch."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "0.6 million",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "question_idx": 4,
+      "question": "What are labels available in dataset for supervision?",
+      "original_answer": "positive and negative",
+      "claim_count": 1,
+      "supported_claims": 0,
+      "contradicted_claims": 0,
+      "unsupported_claims": 1,
+      "claim_support_rate": 0.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "positive and negative",
+          "hypothesis": "The answer to 'What are labels available in dataset for supervision?' is positive and negative.",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "supporting_citations": [],
+          "combined_evidence": {
+            "citation_ids": [
+              "C1",
+              "C6"
+            ],
+            "entailment": 0.027864154428243637,
+            "contradiction": 0.43087780475616455,
+            "neutral": 0.5412580370903015
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: ACP (ACP Corpus)",
+              "chunk_id": "1909.00694_12_0_0",
+              "entailment": 0.010871835984289646,
+              "contradiction": 8.87674032128416e-05,
+              "neutral": 0.989039421081543,
+              "evidence_text": "We used the latest version of the ACP Corpus BIBREF12 for evaluation. It was used for (semi-)supervised training as well. Extracted from Japanese websites using HTML layouts and linguistic patterns, the dataset covered various genres. For example, the following two sentences were labeled positive and negative, respectively:"
+            },
+            {
+              "citation_id": "C6",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_1_0",
+              "entailment": 0.005984162446111441,
+              "contradiction": 0.15536990761756897,
+              "neutral": 0.8386459350585938,
+              "evidence_text": "Table TABREF23 shows accuracy. As the Random baseline suggests, positive and negative labels were distributed evenly. The Random+Seed baseline made use of the seed lexicon and output the corresponding label (or the reverse of it for negation) if the event's predicate is in the seed lexicon. We can see that the seed lexicon itself had practically no impact on prediction."
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Introduction",
+              "chunk_id": "1909.00694_0_3_0",
+              "entailment": 0.0037366587202996016,
+              "contradiction": 0.0004869166587013751,
+              "neutral": 0.9957764744758606,
+              "evidence_text": "We trained the models using a Japanese web corpus. Given the minimum amount of supervision, they performed well. In addition, the combination of annotated and unannotated data yielded a gain over a purely supervised baseline when labeled data were small."
+            },
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_4_0",
+              "entailment": 0.0016694701043888927,
+              "contradiction": 0.9863274097442627,
+              "neutral": 0.012003139592707157,
+              "evidence_text": "Contrary to our expectations, supervised models (ACP) outperformed semi-supervised models (ACP+AL+CA+CO). This suggests that the training set of 0.6 million events is sufficiently large for training the models. For comparison, we trained the models with a subset (6,000 events) of the ACP dataset. As the results shown in Table TABREF24 demonstrate, our method is effective when labeled data are small."
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Table 4",
+              "chunk_id": "1909.00694_float_5_0",
+              "entailment": 0.00035939409281127155,
+              "contradiction": 0.001895050867460668,
+              "neutral": 0.9977454543113708,
+              "evidence_text": "Table 4: Results for small labeled training data. Given the performance with the full dataset, we show BERT trained only with the AL data."
+            },
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: ACP (ACP Corpus)",
+              "chunk_id": "1909.00694_12_6_0",
+              "entailment": 0.0002667822118382901,
+              "contradiction": 0.0006699686055071652,
+              "neutral": 0.9990633130073547,
+              "evidence_text": "The objective function for supervised training is:"
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "positive and negative",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "question_idx": 5,
+      "question": "How big are improvements of supervszed learning results trained on smalled labeled data enhanced with proposed approach copared to basic approach?",
+      "original_answer": "small labeled data",
+      "claim_count": 1,
+      "supported_claims": 1,
+      "contradicted_claims": 0,
+      "unsupported_claims": 0,
+      "claim_support_rate": 1.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "small labeled data",
+          "hypothesis": "The method or explanation is small labeled data.",
+          "status": "SUPPORTED",
+          "supporting_citations": [
+            "C2",
+            "C4"
+          ],
+          "combined_evidence": {
+            "citation_ids": [
+              "C2",
+              "C4"
+            ],
+            "entailment": 0.9818410277366638,
+            "contradiction": 0.003431973746046424,
+            "neutral": 0.014727053232491016
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Table 4",
+              "chunk_id": "1909.00694_float_5_0",
+              "entailment": 0.9775902628898621,
+              "contradiction": 0.0019142805831506848,
+              "neutral": 0.020495492964982986,
+              "evidence_text": "Table 4: Results for small labeled training data. Given the performance with the full dataset, we show BERT trained only with the AL data."
+            },
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Introduction",
+              "chunk_id": "1909.00694_0_3_0",
+              "entailment": 0.952613115310669,
+              "contradiction": 0.006364601198583841,
+              "neutral": 0.04102226346731186,
+              "evidence_text": "We trained the models using a Japanese web corpus. Given the minimum amount of supervision, they performed well. In addition, the combination of annotated and unannotated data yielded a gain over a purely supervised baseline when labeled data were small."
+            },
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_4_0",
+              "entailment": 0.25426772236824036,
+              "contradiction": 0.6173036694526672,
+              "neutral": 0.1284286230802536,
+              "evidence_text": "Contrary to our expectations, supervised models (ACP) outperformed semi-supervised models (ACP+AL+CA+CO). This suggests that the training set of 0.6 million events is sufficiently large for training the models. For comparison, we trained the models with a subset (6,000 events) of the ACP dataset. As the results shown in Table TABREF24 demonstrate, our method is effective when labeled data are small."
+            },
+            {
+              "citation_id": "C6",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Model Configurations",
+              "chunk_id": "1909.00694_13_2_0",
+              "entailment": 0.1720975637435913,
+              "contradiction": 0.6127499938011169,
+              "neutral": 0.21515241265296936,
+              "evidence_text": "We trained the model with the following four combinations of the datasets: AL, AL+CA+CO (two proposed models), ACP (supervised), and ACP+AL+CA+CO (semi-supervised). The corresponding objective functions were: $mathcal L_rm AL$, $mathcal L_rm AL + mathcal L_rm CA + mathcal L_rm CO$, $mathcal L_rm ACP$, and $mathcal L_rm ACP + mathcal L_rm AL + mathcal L_rm CA + mathcal L_rm CO$."
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Abstract",
+              "chunk_id": "1909.00694_abstract_0",
+              "entailment": 0.011313561350107193,
+              "contradiction": 0.016809534281492233,
+              "neutral": 0.9718769192695618,
+              "evidence_text": "Recognizing affective events that trigger positive or negative sentiment has a wide range of natural language processing applications but remains a challenging problem mainly because the polarity of an event is not necessarily predictable from its constituent words. In this paper, we propose to propagate affective polarity using discourse relations. Our method is simple and only requires a very small seed lexicon and a large raw corpus. Our experiments using Japanese data show that our method learns affective events effectively without manually labeled data. It also improves supervised learning results when labeled data are small."
+            },
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_3_0",
+              "entailment": 0.0004724215541500598,
+              "contradiction": 0.0023777568712830544,
+              "neutral": 0.9971498847007751,
+              "evidence_text": "Comparing the model variants, we obtained the highest score with the BiGRU encoder trained with the AL+CA+CO dataset. BERT was competitive but its performance went down if CA and CO were used in addition to AL. We conjecture that BERT was more sensitive to noises found more frequently in CA and CO."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "small labeled data",
+          "status": "SUPPORTED",
+          "citations": [
+            "C2",
+            "C4"
+          ]
+        }
+      ]
+    },
+    {
+      "question_idx": 6,
+      "question": "How does their model learn using mostly raw data?",
+      "original_answer": "Discourse Relations",
+      "claim_count": 1,
+      "supported_claims": 1,
+      "contradicted_claims": 0,
+      "unsupported_claims": 0,
+      "claim_support_rate": 1.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "Discourse Relations",
+          "hypothesis": "The method or explanation is Discourse Relations.",
+          "status": "SUPPORTED",
+          "supporting_citations": [
+            "C4"
+          ],
+          "combined_evidence": {
+            "citation_ids": [
+              "C4",
+              "C3"
+            ],
+            "entailment": 0.984765887260437,
+            "contradiction": 0.0011474111815914512,
+            "neutral": 0.01408667303621769
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: AL, CA, and CO",
+              "chunk_id": "1909.00694_11_0_0",
+              "entailment": 0.9558869004249573,
+              "contradiction": 0.0037620936054736376,
+              "neutral": 0.040351033210754395,
+              "evidence_text": "As a raw corpus, we used a Japanese web corpus that was compiled through the procedures proposed by BIBREF13. To extract event pairs tagged with discourse relations, we used the Japanese dependency parser KNP and in-house postprocessing scripts BIBREF14. KNP used hand-written rules to segment each sentence into what we conventionally called clauses (mostly consecutive text chunks), each of which contained one main predicate. KNP also identified the discourse relations of event pairs if explicit discourse connectives BIBREF4 such as “” (because) and “” (in spite of) were present. We treated Cause/Reason () and Condition () in the original tagset BIBREF15 as Cause and Concession () as Concession, respectively. Here is an example of event pair extraction."
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_10_0",
+              "entailment": 0.009913736023008823,
+              "contradiction": 0.008215712383389473,
+              "neutral": 0.9818705320358276,
+              "evidence_text": "Some examples of model outputs are shown in Table TABREF26. The first two examples suggest that our model successfully learned negation without explicit supervision. Similarly, the next two examples differ only in voice but the model correctly recognized that they had opposite polarities. The last two examples share the predicate “\" (drop) and only the objects are different. The second event “\" (lit. drop one's shoulders) is an idiom that expresses a disappointed feeling. The examples demonstrate that our model correctly learned non-compositional expressions."
+            },
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Introduction",
+              "chunk_id": "1909.00694_0_2_0",
+              "entailment": 0.008556156419217587,
+              "contradiction": 0.9692715406417847,
+              "neutral": 0.02217225544154644,
+              "evidence_text": "In this paper, we propose a simple and effective method for learning affective events that only requires a very small seed lexicon and a large raw corpus. As illustrated in Figure FIGREF1, our key idea is that we can exploit discourse relations BIBREF4 to efficiently propagate polarity from seed predicates that directly report one's emotions (e.g., “to be glad” is positive). Suppose that events $x_1$ are $x_2$ are in the discourse relation of Cause (i.e., $x_1$ causes $x_2$). If the seed lexicon suggests $x_2$ is positive, $x_1$ is also likely to be positive because it triggers the positive emotion. The fact that $x_2$ is known to be negative indicates the negative polarity of $x_1$. Similarly, if $x_1$ and $x_2$ are in the discourse relation of Concession (i.e., $x_2$ in spite of $x_1$), the reverse of $x_2$'s polarity can be propagated to $x_1$. Even if $x_2$'s polarity is not known in advance, we can exploit the tendency of $x_1$ and $x_2$ to be of the same polarity (for Cause) or"
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Model Configurations",
+              "chunk_id": "1909.00694_13_2_0",
+              "entailment": 0.0047164359129965305,
+              "contradiction": 0.03470808267593384,
+              "neutral": 0.960575520992279,
+              "evidence_text": "We trained the model with the following four combinations of the datasets: AL, AL+CA+CO (two proposed models), ACP (supervised), and ACP+AL+CA+CO (semi-supervised). The corresponding objective functions were: $mathcal L_rm AL$, $mathcal L_rm AL + mathcal L_rm CA + mathcal L_rm CO$, $mathcal L_rm ACP$, and $mathcal L_rm ACP + mathcal L_rm AL + mathcal L_rm CA + mathcal L_rm CO$."
+            },
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Introduction",
+              "chunk_id": "1909.00694_0_3_0",
+              "entailment": 0.00021175146684981883,
+              "contradiction": 0.002353206742554903,
+              "neutral": 0.9974350333213806,
+              "evidence_text": "We trained the models using a Japanese web corpus. Given the minimum amount of supervision, they performed well. In addition, the combination of annotated and unannotated data yielded a gain over a purely supervised baseline when labeled data were small."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "Discourse Relations",
+          "status": "SUPPORTED",
+          "citations": [
+            "C4"
+          ]
+        }
+      ]
+    },
+    {
+      "question_idx": 7,
+      "question": "How big is seed lexicon used for training?",
+      "original_answer": "very small",
+      "claim_count": 1,
+      "supported_claims": 0,
+      "contradicted_claims": 0,
+      "unsupported_claims": 1,
+      "claim_support_rate": 0.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "very small",
+          "hypothesis": "The method or explanation is very small.",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "supporting_citations": [],
+          "combined_evidence": {
+            "citation_ids": [
+              "C4",
+              "C2"
+            ],
+            "entailment": 0.002105861436575651,
+            "contradiction": 0.0010278286645188928,
+            "neutral": 0.9968662858009338
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Proposed Method ::: Discourse Relation-Based Event Pairs",
+              "chunk_id": "1909.00694_4_0_0",
+              "entailment": 0.07396357506513596,
+              "contradiction": 0.03403773158788681,
+              "neutral": 0.8919987678527832,
+              "evidence_text": "Our method requires a very small seed lexicon and a large raw corpus. We assume that we can automatically extract discourse-tagged event pairs, $(x_i1, x_i2)$ ($i=1, cdots $) from the raw corpus. We refer to $x_i1$ and $x_i2$ as former and latter events, respectively. As shown in Figure FIGREF1, we limit our scope to two discourse relations: Cause and Concession."
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Introduction",
+              "chunk_id": "1909.00694_0_2_0",
+              "entailment": 0.006800656206905842,
+              "contradiction": 0.0015188779216259718,
+              "neutral": 0.9916804432868958,
+              "evidence_text": "In this paper, we propose a simple and effective method for learning affective events that only requires a very small seed lexicon and a large raw corpus. As illustrated in Figure FIGREF1, our key idea is that we can exploit discourse relations BIBREF4 to efficiently propagate polarity from seed predicates that directly report one's emotions (e.g., “to be glad” is positive). Suppose that events $x_1$ are $x_2$ are in the discourse relation of Cause (i.e., $x_1$ causes $x_2$). If the seed lexicon suggests $x_2$ is positive, $x_1$ is also likely to be positive because it triggers the positive emotion. The fact that $x_2$ is known to be negative indicates the negative polarity of $x_1$. Similarly, if $x_1$ and $x_2$ are in the discourse relation of Concession (i.e., $x_2$ in spite of $x_1$), the reverse of $x_2$'s polarity can be propagated to $x_1$. Even if $x_2$'s polarity is not known in advance, we can exploit the tendency of $x_1$ and $x_2$ to be of the same polarity (for Cause) or of the reverse polarity (for Concession) although the heuristic is not exempt from counterexamples. We transform this idea into objective functions and train neural network models that predict the polarity of a given event."
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: AL, CA, and CO",
+              "chunk_id": "1909.00694_11_4_0",
+              "entailment": 0.0008232892723754048,
+              "contradiction": 0.9872178435325623,
+              "neutral": 0.011958843097090721,
+              "evidence_text": "We constructed our seed lexicon consisting of 15 positive words and 15 negative words, as shown in Section SECREF27. From the corpus of about 100 million sentences, we obtained 1.4 millions event pairs for AL, 41 millions for CA, and 6 millions for CO. We randomly selected subsets of AL event pairs such that positive and negative latter events were equal in size. We also sampled event pairs for each of CA and CO such that it was five times larger than AL. The results are shown in Table TABREF16."
+            },
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_1_0",
+              "entailment": 0.00026013620663434267,
+              "contradiction": 0.9945377707481384,
+              "neutral": 0.005202129483222961,
+              "evidence_text": "Table TABREF23 shows accuracy. As the Random baseline suggests, positive and negative labels were distributed evenly. The Random+Seed baseline made use of the seed lexicon and output the corresponding label (or the reverse of it for negation) if the event's predicate is in the seed lexicon. We can see that the seed lexicon itself had practically no impact on prediction."
+            },
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Proposed Method ::: Discourse Relation-Based Event Pairs ::: AL (Automatically Labeled Pairs)",
+              "chunk_id": "1909.00694_5_0_0",
+              "entailment": 0.00018540733435656875,
+              "contradiction": 0.021336499601602554,
+              "neutral": 0.9784780740737915,
+              "evidence_text": "The seed lexicon matches (1) the latter event but (2) not the former event, and (3) their discourse relation type is Cause or Concession. If the discourse relation type is Cause, the former event is given the same score as the latter. Likewise, if the discourse relation type is Concession, the former event is given the opposite of the latter's score. They are used as reference scores during training."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "very small",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "question_idx": 8,
+      "question": "How large is raw corpus used for training?",
+      "original_answer": "0.6 million events.",
+      "claim_count": 1,
+      "supported_claims": 0,
+      "contradicted_claims": 0,
+      "unsupported_claims": 1,
+      "claim_support_rate": 0.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "0.6 million events",
+          "hypothesis": "The method or explanation is 0.6 million events.",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "supporting_citations": [],
+          "combined_evidence": {
+            "citation_ids": [
+              "C5",
+              "C6"
+            ],
+            "entailment": 0.0007483352092094719,
+            "contradiction": 0.9916531443595886,
+            "neutral": 0.0075986068695783615
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C5",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Results and Discussion",
+              "chunk_id": "1909.00694_14_4_0",
+              "entailment": 0.002827053191140294,
+              "contradiction": 0.9950231313705444,
+              "neutral": 0.0021497735287994146,
+              "evidence_text": "Contrary to our expectations, supervised models (ACP) outperformed semi-supervised models (ACP+AL+CA+CO). This suggests that the training set of 0.6 million events is sufficiently large for training the models. For comparison, we trained the models with a subset (6,000 events) of the ACP dataset. As the results shown in Table TABREF24 demonstrate, our method is effective when labeled data are small."
+            },
+            {
+              "citation_id": "C6",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: AL, CA, and CO",
+              "chunk_id": "1909.00694_11_0_0",
+              "entailment": 0.0006496113492175937,
+              "contradiction": 0.006088886875659227,
+              "neutral": 0.9932615160942078,
+              "evidence_text": "As a raw corpus, we used a Japanese web corpus that"
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Experiments ::: Dataset ::: ACP (ACP Corpus)",
+              "chunk_id": "1909.00694_12_0_0",
+              "entailment": 0.00026195202372036874,
+              "contradiction": 0.002071147318929434,
+              "neutral": 0.9976668357849121,
+              "evidence_text": "We used the latest version of the ACP Corpus BIBREF12 for evaluation. It was used for (semi-)supervised training as well. Extracted from Japanese websites using HTML layouts and linguistic patterns, the dataset covered various genres. For example, the following two sentences were labeled positive and negative, respectively:"
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Proposed Method ::: Discourse Relation-Based Event Pairs",
+              "chunk_id": "1909.00694_4_0_0",
+              "entailment": 0.00021173815184738487,
+              "contradiction": 0.0025786058977246284,
+              "neutral": 0.9972097277641296,
+              "evidence_text": "Our method requires a very small seed lexicon and a large raw corpus. We assume that we can automatically extract discourse-tagged event pairs, $(x_i1, x_i2)$ ($i=1, cdots $) from the raw corpus. We refer to $x_i1$ and $x_i2$ as former and latter events, respectively. As shown in Figure FIGREF1, we limit our scope to two discourse relations: Cause and Concession."
+            },
+            {
+              "citation_id": "C1",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Introduction",
+              "chunk_id": "1909.00694_0_2_0",
+              "entailment": 7.410371472360566e-05,
+              "contradiction": 0.004417952615767717,
+              "neutral": 0.9955079555511475,
+              "evidence_text": "In this paper, we propose a simple and effective method for learning affective events that only requires a very small seed lexicon and a large raw corpus. As illustrated in Figure FIGREF1, our key idea is that we can exploit discourse relations BIBREF4 to efficiently propagate polarity from seed predicates that directly report one's emotions (e.g., “to be glad” is positive). Suppose that events $x_1$ are $x_2$ are in the discourse relation of Cause (i.e., $x_1$ causes $x_2$). If the seed lexicon suggests $x_2$ is positive, $x_1$ is also likely to be positive because it triggers the positive emotion. The fact that $x_2$ is known to be negative indicates the negative polarity of $x_1$. Similarly, if $x_1$ and $x_2$ are in the discourse relation of Concession (i.e., $x_2$ in spite of $x_1$), the reverse of $x_2$'s polarity can be propagated to $x_1$. Even if $x_2$'s polarity is not known in advance, we can exploit the tendency of $x_1$ and $x_2$ to be of the same polarity (for Cause) or of the reverse polarity (for Concession) although the heuristic is not exempt from counterexamples. We transform this idea into objective functions and train neural network models that predict the polarity of a given event."
+            },
+            {
+              "citation_id": "C4",
+              "paper_id": "1909.00694",
+              "paper_title": "Minimally Supervised Learning of Affective Events Using Discourse Relations",
+              "section": "Related Work",
+              "chunk_id": "1909.00694_1_3_0",
+              "entailment": 6.907355327712139e-06,
+              "contradiction": 0.9990156888961792,
+              "neutral": 0.0009773565689101815,
+              "evidence_text": "Some previous studies made use of document structure to understand the sentiment. BIBREF11 proposed a sentiment-specific pre-training strategy using unlabeled dialog data (tweet-reply pairs). BIBREF12 proposed a method of building a polarity-tagged corpus (ACP Corpus). They automatically gathered sentences that had positive or negative opinions utilizing HTML layout structures in addition to linguistic patterns. Our method depends only on raw texts and thus has wider applicability."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "0.6 million events",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "question_idx": 9,
+      "question": "Does the paper report macro F1?",
+      "original_answer": "No, the German models do not achieve macro F1 on the German subset.",
+      "claim_count": 1,
+      "supported_claims": 0,
+      "contradicted_claims": 0,
+      "unsupported_claims": 1,
+      "claim_support_rate": 0.0,
+      "question_answer_relevance": "NOT_INDEPENDENTLY_VERIFIED",
+      "claims": [
+        {
+          "claim": "No, the German models do not achieve macro F1 on the German subset",
+          "hypothesis": "No, the German models do not achieve macro F1 on the German subset.",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "supporting_citations": [],
+          "combined_evidence": {
+            "citation_ids": [
+              "C6",
+              "C4"
+            ],
+            "entailment": 0.012932853773236275,
+            "contradiction": 0.024286814033985138,
+            "neutral": 0.962780237197876
+          },
+          "evidence_scores": [
+            {
+              "citation_id": "C6",
+              "paper_id": "2003.07723",
+              "paper_title": "PO-EMO: Conceptualization, Annotation, and Modeling of Aesthetic Emotions in German and English Poetry",
+              "section": "Introduction",
+              "chunk_id": "2003.07723_3_5_0",
+              "entailment": 0.13549533486366272,
+              "contradiction": 0.8281844854354858,
+              "neutral": 0.03632021322846413,
+              "evidence_text": "The remainder of this paper includes (1) a report of the annotation process that takes these challenges into consideration, (2) a description of our annotated corpora, and"
+            },
+            {
+              "citation_id": "C4",
+              "paper_id": "2003.07723",
+              "paper_title": "PO-EMO: Conceptualization, Annotation, and Modeling of Aesthetic Emotions in German and English Poetry",
+              "section": "Modeling",
+              "chunk_id": "2003.07723_18_4_0",
+              "entailment": 0.02066689543426037,
+              "contradiction": 0.027193708345294,
+              "neutral": 0.9521393775939941,
+              "evidence_text": "The BASE and BASE$_textsc TUNED$ models perform slightly worse than DBMDZ. The effect of tuning of the BASE model is questionable, probably because of the restricted vocabulary (30k). We found that tuning on poetry does not show obvious improvements. Lastly, we find that models that were trained on lines (instead of stanzas) do not achieve the same F1 (.42 for the German models)."
+            },
+            {
+              "citation_id": "C2",
+              "paper_id": "2003.07723",
+              "paper_title": "PO-EMO: Conceptualization, Annotation, and Modeling of Aesthetic Emotions in German and English Poetry",
+              "section": "Expert Annotation ::: Agreement",
+              "chunk_id": "2003.07723_13_0_0",
+              "entailment": 0.0007627742597833276,
+              "contradiction": 0.002440882148221135,
+              "neutral": 0.9967964291572571,
+              "evidence_text": "Table TABREF20 shows the Cohen's $kappa $ agreement scores among our two expert annotators for each emotion category $e$ as follows. We assign each instance (a line in a poem) a binary label indicating whether or not the annotator has annotated the emotion category $e$ in question. From this, we obtain vectors $v_ie$, for annotators $i=0,1$, where each entry of $v_ie$ holds the binary value for the corresponding line. We then apply the $kappa $ statistics to the two binary vectors $v_ie$. Additionally to averaged $kappa $, we report micro-F1 values in Table TABREF21 between the multi-label annotations of both expert annotators as well as the micro-F1 score of a random baseline as well as of the majority emotion baseline (which labels each line as Beauty/Joy)."
+            },
+            {
+              "citation_id": "C1",
+              "paper_id": "2003.07723",
+              "paper_title": "PO-EMO: Conceptualization, Annotation, and Modeling of Aesthetic Emotions in German and English Poetry",
+              "section": "Modeling",
+              "chunk_id": "2003.07723_18_2_0",
+              "entailment": 0.0005540525889955461,
+              "contradiction": 0.9899061322212219,
+              "neutral": 0.009539864957332611,
+              "evidence_text": "We split the randomized German dataset so that each label is at least 10 times in the validation set (63 instances, 113 labels), and at least 10 times in the test set (56 instances, 108 labels) and leave the rest for training (617 instances, 946 labels). We train BERT for 10 epochs (with a batch size of 8), optimize with entropy loss, and report F1-micro on the test set. See Table TABREF36 for the results."
+            },
+            {
+              "citation_id": "C3",
+              "paper_id": "2003.07723",
+              "paper_title": "PO-EMO: Conceptualization, Annotation, and Modeling of Aesthetic Emotions in German and English Poetry",
+              "section": "Table 4",
+              "chunk_id": "2003.07723_float_4_0",
+              "entailment": 0.00023798576148692518,
+              "contradiction": 0.9990622401237488,
+              "neutral": 0.0006998581229709089,
+              "evidence_text": "Table 4: Top: averaged kappa scores and micro-F1 agreement scores, taking one annotator as gold. Bottom: Baselines."
+            },
+            {
+              "citation_id": "C5",
+              "paper_id": "2003.07723",
+              "paper_title": "PO-EMO: Conceptualization, Annotation, and Modeling of Aesthetic Emotions in German and English Poetry",
+              "section": " :::  ::: ",
+              "chunk_id": "2003.07723_2_7_0",
+              "entailment": 0.00021207275858614594,
+              "contradiction": 0.9018793702125549,
+              "neutral": 0.09790855646133423,
+              "evidence_text": "Most approaches to emotion analysis regarding social media, literature, news, and other domains focus exclusively on basic emotion categories as defined by Ekman or Plutchik. However, art (such as literature) enables engagement in a broader range of more complex and subtle emotions that have been shown to also include mixed emotional responses. We consider emotions as they are elicited in the reader, rather than what is expressed in the text or intended by the author. Thus, we conceptualize a set of aesthetic emotions that are predictive of aesthetic appreciation in the reader, and allow the annotation of multiple labels per line to capture mixed emotions within context. We evaluate this novel setting in an annotation experiment both with carefully trained experts and via crowdsourcing. Our annotation with experts leads to an acceptable agreement of $kappa =.70$, resulting in a consistent dataset for future large scale analysis. Finally, we conduct first emotion classification experiments based on BERT, showing that identifying aesthetic emotions is challenging in our data, with up to .52 F1-micro on the German subset. Data and resources are available at https://github.com/tnhaider/poetry-emotion."
+            }
+          ]
+        }
+      ],
+      "cited_claims": [
+        {
+          "claim": "No, the German models do not achieve macro F1 on the German subset",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "citations": []
+        }
+      ]
+    }
+  ]
+}

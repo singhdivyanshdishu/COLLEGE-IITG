@@ -1,0 +1,34 @@
+Name,Roll No,Assigned Paper Title,Venue,Paper Link
+Aryan Singh,230121009,PropRAG: Guiding Retrieval with Beam Search over Proposition Paths,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.317/
+Ashish Kumar,230121010,Empowering GraphRAG with Knowledge Filtering and Integration,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.1293/
+Ganesh K Sinnur,230121021,Separate the Wheat from the Chaff: Winnowing Down Divergent Views in Retrieval Augmented Generation,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.587/
+Gunnam Sohni Lasya,230121026,Stronger Baselines for Retrieval-Augmented Generation with Long-Context Language Models,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.1656/
+Himanshu Verma,230121029,Detecting Hallucinations in Authentic LLM-Human Interactions,arXiv 2510.10539,https://arxiv.org/abs/2510.10539
+Karan,230121033,HalluLens: LLM Hallucination Benchmark,arXiv 2504.17550,https://arxiv.org/abs/2504.17550
+Kush Sanjay Mishra,230121036,MetaFaith: Faithful Natural Language Uncertainty Expression in LLMs,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.1505/
+R Kiruthika,230121044,Sycophancy Mitigation Through Reinforcement Learning with Uncertainty-Aware Adaptive Reasoning Trajectories,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.661/
+Rabi Sonowal,230121045,BASIL: Bayesian Assessment of Sycophancy in LLMs,arXiv 2508.16846,https://arxiv.org/abs/2508.16846
+Sahastransh Mandhana,230121048,Measuring Chain of Thought Faithfulness by Unlearning Reasoning Steps,EMNLP 2025 (Main) - Outstanding Paper,https://aclanthology.org/2025.emnlp-main.504/
+Soham Chatterjee,230121056,FLARE: Faithful Logic-Aided Reasoning and Exploration,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.1193/
+Bhavika Pandya,230150006,Analysing Chain of Thought Dynamics: Active Guidance or Unfaithful Post-hoc Rationalisation?,EMNLP 2025 (Main),https://arxiv.org/abs/2508.19827
+Mrigank Pendyala,230150018,"Learn Globally, Speak Locally: Bridging the Gaps in Multilingual Reasoning",arXiv 2507.05418,https://arxiv.org/abs/2507.05418
+M SHANMUKH RAO,264161003,Crosslingual Reasoning through Test-Time Scaling,arXiv 2505.05408,https://arxiv.org/abs/2505.05408
+SANSKAR GUMASTA,264161006,IndicParam: Benchmark to evaluate LLMs on low-resource Indic Languages,arXiv 2512.00333,https://arxiv.org/abs/2512.00333
+SATWIK TIWARI,264161007,MILU: A Multi-task Indic Language Understanding Benchmark,NAACL 2025,https://aclanthology.org/2025.naacl-long.507/
+AARYENDRA KASHYAP,264161010,DRISHTIKON: A Multimodal Multilingual Benchmark for Testing Language Models' Understanding on Indian Culture,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.68/
+ABDULLAH HAQUE,264161011,Evaluating Scoring Bias in LLM-as-a-Judge,arXiv 2506.22316,https://arxiv.org/abs/2506.22316
+ADITYA GHILDIYAL,264161012,Benchmarking Large Language Models Under Data Contamination: A Survey from Static to Dynamic Evaluation,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.511/
+ARAVIND DARBHA,264161013,DCR: Quantifying Data Contamination in LLMs Evaluation,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.1173/
+BASUDE AAKASH,264161014,LNE-Blocking: An Efficient Framework for Contamination Mitigation Evaluation on Large Language Models,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.188/
+DEVESH TRIPATHI,264161015,SABER: Uncovering Vulnerabilities in Safety Alignment via Cross-Layer Residual Connection,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.825/
+DIVYANSH KUMAR SINGH,264161016,English as Defense Proxy: Mitigating Multilingual Jailbreak via Eliciting English Safety Knowledge,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.62/
+GOPAL BITHU,264161017,FAEDKV: Infinite-Window Fourier Transform for Unbiased KV Cache Compression,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.914/
+HABEEB NADENDLA,264161018,FIER: Fine-Grained and Efficient KV Cache Retrieval for Long-context LLM Inference,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.515/
+PARTHA PRATIM DEKA,264161019,DynamicKV: Task-Aware Adaptive KV Cache Compression for Long Context LLMs,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.426/
+SHREYANSH JAIN,264161020,CANDY: Benchmarking LLMs' Limitations and Assistive Potential in Chinese Misinformation Fact-Checking,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.307/
+YUGAL GAUTAM,264161021,Large Language Models for Multilingual Previously Fact-Checked Claim Detection,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.852/
+ANSH RAJ,266155001,PolBiX: Detecting LLMs' Political Bias in Fact-Checking through X-phemisms,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.932/
+HRITWICK CHAKRABORTY,266155002,MedFact: A Large-scale Chinese Dataset for Evidence-based Medical Fact-checking of LLM Responses,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.1646/
+RIA BORAH SONOWAL,266155003,SSA: Semantic Contamination of LLM-Driven Fake News Detection,EMNLP 2025 (Main),https://aclanthology.org/2025.emnlp-main.744/
+SAYAN SENGUPTA,266155004,ACEBench: A Comprehensive Evaluation of LLM Tool Usage,Findings of EMNLP 2025,https://aclanthology.org/2025.findings-emnlp.697/
+TARITSIKHA DAS,266155005,"MCPVerse: An Expansive, Real-World Benchmark for Agentic Tool Use",arXiv 2508.16260,https://arxiv.org/abs/2508.16260

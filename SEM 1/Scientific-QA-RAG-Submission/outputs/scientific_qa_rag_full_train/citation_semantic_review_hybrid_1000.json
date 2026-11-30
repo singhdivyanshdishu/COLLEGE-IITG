@@ -1,0 +1,2000 @@
+{
+  "experiment": "minilm_hybrid_1000",
+  "purpose": "Manual assessment of whether cited passages semantically support generated answer claims.",
+  "note": "Citation ID validity does not establish semantic support. Review each answer against its cited source passages.",
+  "sample_size": 50,
+  "random_seed": 42,
+  "items": [
+    {
+      "question_idx": 1547,
+      "paper_id": "1803.03786",
+      "question": "what datasets were used?",
+      "answer": "[C1] Paper: We Built a Fake News&Click-bait Filter: What Happened Next Will Blow Your Mind! Section: Fake News & Click-bait Dataset Evidence: [C2] Paper: We Built a Fake News&Click-bait Filter: What Happened Next Will Blow Your Mind! Section: Fake News & Click-bait Dataset Evidence: [C3] Paper: We Built a Fake News&Click-bait Filter: What Happened Next Will Blow Your Mind",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1803.03786_4_1_0",
+          "paper_id": "1803.03786",
+          "section": "Language Resources",
+          "text": "Word embeddings: We train 300-dimensional domain-specific word embeddings using word2vec BIBREF25 on 100,000 Bulgarian news articles from the same sources as the main dataset. The labelled dataset we use in our system is a subset of these articles. Finally, we end up with 207,270 unique words that occur in five or more documents. We use these embeddings for text representation, and as an input to our attention-based nevural network."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1803.03786_2_0_0",
+          "paper_id": "1803.03786",
+          "section": "Fake News & Click-bait Dataset",
+          "text": "We use a corpus of Bulgarian news over a fixed period of time, whose factuality had been questioned. The news come from 377 different sources from various domains, including politics, interesting facts and tips&tricks. The dataset was prepared for the Hack the Fake News hackathon. It was provided by the Bulgarian Association of PR Agencies and is available in Gitlab. The corpus was automatically collected, and then annotated by students of journalism. Each entry in the dataset consists of the following elements: URL of the original article, date of publication, article heading, article content, a label indicating whether the article is fake or not, and another label indicating whether it is a click-bait."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1803.03786_2_2_0",
+          "paper_id": "1803.03786",
+          "section": "Fake News & Click-bait Dataset",
+          "text": "One important aspect about the training dataset is that it contains many repetitions. This should not be surprising as it attempts to represent a natural distribution of factual vs. fake news on-line over a period of time. As publishers of fake news often have a group of websites that feature the same deceiving content, we should expect some repetition."
+        }
+      ]
+    },
+    {
+      "question_idx": 252,
+      "paper_id": "1807.03367",
+      "question": "What data did they use?",
+      "answer": "[C1] Paper: Talk The Walk: Navigating New York City through Grounded Dialogue Section: Dataset Statistics Evidence: [C1] Paper: Talk The Walk: Navigating New York City through Grounded Dialogue Section: Dataset Statistics Evidence: [C2] Paper: Talk The Walk: Navigating New York City through Grounded Dialogue Section: Dataset Statistics Evidence: [C3] Paper: Talk The Walk: Navigating New York City through Grounded Dialogue Section: Section_0 Evidence: [C4] Paper: Talk The Walk: Navigating New York City",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1807.03367_4_0_0",
+          "paper_id": "1807.03367",
+          "section": "Data Collection",
+          "text": "We crowd-sourced the collection of the dataset on Amazon Mechanical Turk (MTurk). We use the MTurk interface of ParlAI BIBREF6 to render 360 images via WebGL and dynamically display neighborhood maps with an HTML5 canvas. Detailed task instructions, which were also given to our workers before they started their task, are shown in Appendix SECREF15 . We paired Turkers at random and let them alternate between the tourist and guide role across different HITs."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1807.03367_5_0_0",
+          "paper_id": "1807.03367",
+          "section": "Dataset Statistics",
+          "text": "The Talk The Walk dataset consists of over 10k successful dialogues—see Table FIGREF66 in the appendix for the dataset statistics split by neighborhood. Turkers successfully completed INLINEFORM0 of all finished tasks (we use this statistic as the human success rate). More than six hundred participants successfully completed at least one Talk The Walk HIT. Although the Visual Dialog BIBREF2 and GuessWhat BIBREF1 datasets are larger, the collected Talk The Walk dialogs are significantly longer. On average, Turkers needed more than 62 acts (i.e utterances and actions) before they successfully completed the task, whereas Visual Dialog requires 20 acts. The majority of acts comprise the tourist's actions, with on average more than 44 actions per dialogue. The guide produces roughly 9 utterances per dialogue, slightly more than the tourist's 8 utterances. Turkers use diverse discourse, with a vocabulary size of more than 10K (calculated over all successful dialogues). An example from the dataset is shown in Appendix SECREF14 . The dataset is available at https://github.com/facebookresearch/talkthewalk."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1807.03367_17_0_0",
+          "paper_id": "1807.03367",
+          "section": "Conclusion",
+          "text": "We introduced the Talk The Walk task and dataset, which consists of crowd-sourced dialogues in which two human annotators collaborate to navigate to target locations in the virtual streets of NYC. For the important localization sub-task, we proposed MASC—a novel grounding mechanism to learn state-transition from the tourist's message—and showed that it improves localization performance for emergent and natural language. We use the localization model to provide baseline numbers on the Talk The Walk task, in order to facilitate future research."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1807.03367_0_3_0",
+          "paper_id": "1807.03367",
+          "section": "Section_0",
+          "text": "We introduce “Talk The Walk”, the first large-scale dialogue dataset grounded in action and perception. The task involves two agents (a “guide” and a “tourist”) that communicate via natural language in order to achieve a common goal: having the tourist navigate to a given target location. The task and dataset, which are described in detail, are challenging and their full solution is an open problem that we pose to the community. We (i) focus on the task of tourist localization and develop the novel Masked Attention for Spatial Convolutions (MASC) mechanism that allows for grounding tourist utterances into the guide's map, (ii) show it yields significant improvements for both emergent and natural language communication, and (iii) using this method, we establish non-trivial baselines on the full task."
+        }
+      ]
+    },
+    {
+      "question_idx": 41,
+      "paper_id": "1907.05664",
+      "question": "Is the explanation from saliency map correct?",
+      "answer": "[C1] Paper: Saliency Maps Generation for Automatic Text Summarization Section: Introduction [C2] Paper: Saliency Maps Generation for Automatic Text Summarization Section: First Observations [C3] Paper: Saliency Maps Generation for Automatic Text Summarization Section: Validating the Attributions [C4] Paper: Saliency Maps Generation for Automatic Text Summarization Section: Conclusion [C5] Paper: Saliency Maps Generation for Automatic Text Summarization Section: Conclusion [C6] Paper: Saliency Maps Generation for Automatic Text",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1907.05664_0_0_0",
+          "paper_id": "1907.05664",
+          "section": "Introduction",
+          "text": "Ever since the LIME algorithm BIBREF0 , \"explanation\" techniques focusing on finding the importance of input features in regard of a specific prediction have soared and we now have many ways of finding saliency maps (also called heat-maps because of the way we like to visualize them). We are interested in this paper by the use of such a technique in an extreme task that highlights questions about the validity and evaluation of the approach. We would like to first set the vocabulary we will use. We agree that saliency maps are not explanations in themselves and that they are more similar to attribution, which is only one part of the human explanation process BIBREF1 . We will prefer to call this importance mapping of the input an attribution rather than an explanation. We will talk about the importance of the input relevance score in regard to the model's computation and not make allusion to any human understanding of the model as a result."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1907.05664_9_1_0",
+          "paper_id": "1907.05664",
+          "section": "First Observations",
+          "text": "It can be seen as evidence that using the attention distribution as an “explanation\" of the prediction can be misleading. It is not the only information received by the decoder and the importance it “allocates\" to this attention state might be very low. What seems to happen in this application is that most of the information used is transmitted from the encoder to the decoder and the attention mechanism at each decoding step just changes marginally how it is used. Quantifying the difference between attention distribution and saliency map across multiple tasks is a possible future work."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1907.05664_10_5_0",
+          "paper_id": "1907.05664",
+          "section": "Validating the Attributions",
+          "text": "One interesting point is that one saliency map didn't look “better\" than the other, meaning that there is no apparent way of determining their truthfulness in regard of the computation without doing a quantitative validation. This brings us to believe that even in simpler tasks, the saliency maps might make sense to us (for example highlighting the animal in an image classification task), without actually representing what the network really attended too, or in what way."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1907.05664_abstract_0",
+          "paper_id": "1907.05664",
+          "section": "Abstract",
+          "text": "Saliency map generation techniques are at the forefront of explainable AI literature for a broad range of machine learning applications. Our goal is to question the limits of these approaches on more complex tasks. In this paper we apply Layer-Wise Relevance Propagation (LRP) to a sequence-to-sequence attention model trained on a text summarization dataset. We obtain unexpected saliency maps and discuss the rightfulness of these\"explanations\". We argue that we need a quantitative way of testing the counterfactual case to judge the truthfulness of the saliency maps. We suggest a protocol to check the validity of the importance attributed to the input and show that the saliency maps obtained sometimes capture the real use of the input features by the network, and sometimes do not. We use this example to discuss how careful we need to be when accepting them as explanation."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1907.05664_11_2_0",
+          "paper_id": "1907.05664",
+          "section": "Conclusion",
+          "text": "We showed that in some cases the saliency maps are truthful to the network's computation, meaning that they do highlight the input features that the network focused on. But we also showed that in some cases the saliency maps seem to not capture the important input features. This brought us to discuss the fact that these attributions are not sufficient by themselves, and that we need to define the counter-factual case and test it to measure how truthful the saliency maps are."
+        },
+        {
+          "citation_id": "C6",
+          "chunk_id": "1907.05664_11_1_0",
+          "paper_id": "1907.05664",
+          "section": "Conclusion",
+          "text": "We observed a peculiar behaviour of the saliency maps for the words in the output summary: they are almost all identical and seem uncorrelated with the attention distribution. We then proceeded to validate our attributions by averaging the absolute value of the relevance across the saliency maps. We obtain a ranking of the word from the most important to the least important and proceeded to delete one or another."
+        }
+      ]
+    },
+    {
+      "question_idx": 2001,
+      "paper_id": "1810.10254",
+      "question": "Did they use other evaluation metrics?",
+      "answer": "[C1] Paper: Learn to Code-Switch: Data Augmentation using Copy Mechanism on Language Modeling Section: Training Setup Evidence: [C2] Paper: Learn to Code-Switch: Data Augmentation using Copy Mechanism on Language Modeling Section: Training Setup Evidence: [C3] Paper: Learn to Code-Switch: Data Augmentation using Copy Mechanism on Language Modeling Section: Training Setup Evidence: [C4] Paper: Learn to Code-Switch: Data Augmentation using Copy Mechanism on Language Modeling Section: Training Setup Evidence:",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1810.10254_4_0_0",
+          "paper_id": "1810.10254",
+          "section": "Language Modeling",
+          "text": "The quality of the generated code-switching sentences is evaluated using a language modeling task. Indeed, if the perplexity in this task drops consistently we can assume that the generated sentences are well-formed. Hence, we use an LSTM language model with weight tying BIBREF19 that can capture an unbounded number of context words to approximate the probability of the next word. Syntactic information such as Part-of-speech (POS) INLINEFORM0 is added to further improve the performance. The POS tags are generated phrase-wise using pretrained English and Chinese Stanford POS Tagger BIBREF20 by adding a word at a time in a unidirectional way to avoid any intervention from future information. The word and syntax unit are represented as a vector INLINEFORM1 and INLINEFORM2 respectively. Next, we concatenate both vectors and use it as an input INLINEFORM3 to an LSTM layer similar to BIBREF9 ."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1810.10254_6_1_0",
+          "paper_id": "1810.10254",
+          "section": "Training Setup",
+          "text": "The baseline language model is trained using RNNLM BIBREF23 . Then, we train our 2-layer LSTM models with a hidden size of 500 and unrolled for 35 steps. The embedding size is equal to the LSTM hidden size for weight tying. We optimize our model using SGD with initial learning rates of INLINEFORM1 . If there is no improvement during the evaluation, we reduce the learning rate by a factor of 0.75. In each time step, we apply dropout to both embedding layer and recurrent network. The gradient is clipped to a maximum of 0.25. Perplexity measure is used in the evaluation."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1810.10254_6_0_0",
+          "paper_id": "1810.10254",
+          "section": "Training Setup",
+          "text": "In this section, we present the experimental settings for pointer-generator network and language model. Our experiment, our pointer-generator model has 500-dimensional hidden states and word embeddings. We use 50k words as our vocabulary for source and target. We evaluate our pointer-generator performance using BLEU score. We take the best model as our generator and during the decoding stage, we generate 1-best and 3-best using beam search with a beam size of 5. For the input, we build a parallel monolingual corpus by translating the mixed language sequence using Google NMT to English ( INLINEFORM0 ) and Mandarin ( INLINEFORM1 ) sequences. Then, we concatenate the translated English and Mandarin sequences and assign code-switching sequences as the labels ( INLINEFORM2 )."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1810.10254_3_2_0",
+          "paper_id": "1810.10254",
+          "section": "Pointer-generator Network",
+          "text": "We use a beam search to select INLINEFORM0 -best code-switching sentences and concatenate the generated sentence with the training set to form a larger dataset. The result of the generated code-switching sentences is showed in Table TABREF6 . As our baseline, we compare our proposed method with three other models: (1) We use Seq2Seq with attention; (2) We generate sequences that satisfy Equivalence Constraint BIBREF5 . The constraint doesn't allow any switch within a crossing of two word alignments. We use FastAlign BIBREF18 as the word aligner; (3) We also form sentences using the alignments without any constraint. The number of the generated sentences are equivalent to 3-best data from the pointer-generator model. To increase the generation variance, we randomly permute each alignment to form a new sequence."
+        }
+      ]
+    },
+    {
+      "question_idx": 669,
+      "paper_id": "1910.11949",
+      "question": "Is machine learning system underneath similar to image caption ML systems?",
+      "answer": "[C1] Paper: Automatic Reminiscence Therapy for Dementia. Section: Datasets: [C2] Paper: Automatic Reminiscence Therapy for Dementia. Section: Datasets: [C3] Paper: Automatic Reminiscence Therapy for Dementia. Section: Datasets: [C4] Paper: Automatic Reminiscence Therapy for Dementia. Section: Datasets: [C5] Paper: Automatic Reminiscence Therapy for Dementia. Section: Datasets: [C6",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1910.11949_5_0_0",
+          "paper_id": "1910.11949",
+          "section": "Datasets",
+          "text": "One of the first requirements to develop an architecture using a machine learning approach is a training dataset. The lack of open-source datasets containing dialogues from reminiscence therapy lead as to use a dataset with content similar to the one used in the therapy. In particular, we use two types of datasets to train our models: A dataset that maps pictures with questions, and an open-domain conversation dataset. The details of the two datasets are as follows."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1910.11949_1_1_0",
+          "paper_id": "1910.11949",
+          "section": "Related Work",
+          "text": "Our conversational agent uses two architectures to simulate a specialized reminiscence therapist. The block in charge of generating questions is based on the work Show, Attend and Tell BIBREF13. This work generates descriptions from pictures, also known as image captioning. In our case, we focus on generating questions from pictures. Our second architecture is inspired by Neural Conversational Model from BIBREF14 where the author presents an end-to-end approach to generate simple conversations. Building an open-domain conversational agent is a challenging problem. As addressed in BIBREF15 and BIBREF16, the lack of a consistent personality and lack of long-term memory which produces some meaningless responses in these models are still unresolved problems."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1910.11949_3_2_0",
+          "paper_id": "1910.11949",
+          "section": "Methodology ::: VQG model",
+          "text": "Since there are already Convolutional Neural Networks (CNNs) trained on large datasets to represent images with an outstanding performance, we make use of transfer learning to integrate a pre-trained model into our algorithm. In particular, we use a ResNet-101 BIBREF23 model trained on ImageNet. We discard the last 2 layers, since these layers classify the image into categories and we only need to extract its features."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1910.11949_3_0_0",
+          "paper_id": "1910.11949",
+          "section": "Methodology ::: VQG model",
+          "text": "The algorithm behind VQG consists in an Encoder-Decoder architecture with attention. The Encoder takes as input one of the given photos $I$ from the user and learns its information using a CNN. CNNs have been widely studied for computer vision tasks. The CNN provides the image's learned features to the Decoder which generates the question $y$ word by word by using an attention mechanism with a Long Short-Term Memory (LSTM). The model is trained to maximize the likelihood $p(y|I)$ of producing a target sequence of words:"
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1910.11949_7_0_0",
+          "paper_id": "1910.11949",
+          "section": "Datasets ::: Persona-chat and Cornell-movie corpus",
+          "text": "We use two datasets to train our chatbot model. The first one is the Persona-chat BIBREF15 which contains dialogues between two people with different profiles that are trying to know each other. It is complemented by the Cornell-movie dialogues dataset BIBREF27, which contains a collection of fictional conversations extracted from raw movie scripts. Persona-chat's sentences have a maximum of 15 words, making it easier to learn for machines and a total of 162,064 utterances over 10,907 dialogues. While Cornell-movie dataset contains 304,713 utterances over 220,579 conversational exchanges between 10,292 pairs of movie characters."
+        }
+      ]
+    },
+    {
+      "question_idx": 633,
+      "paper_id": "1809.10644",
+      "question": "which datasets were used?",
+      "answer": "[C1] Paper: Predictive Embeddings for Hate Speech Detection on Twitter [C2] Paper: Predictive Embeddings for Hate Speech Detection on Twitter [C3] Paper: Predictive Embeddings for Hate Speech Detection on Twitter [C4] Paper: Predictive Embeddings for Hate Speech Detection on Twitter [C5] Paper: Predictive Embeddings for Hate Speech Detection on Twitter [C6] Paper: Predict",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1809.10644_2_0_0",
+          "paper_id": "1809.10644",
+          "section": "Data",
+          "text": "In this paper, we use three data sets from the literature to train and evaluate our own classifier. Although all address the category of hateful speech, they used different strategies of labeling the collected data. Table TABREF5 shows the characteristics of the datasets."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1809.10644_2_1_0",
+          "paper_id": "1809.10644",
+          "section": "Data",
+          "text": "Data collected by BIBREF3 , which we term the Sexist/Racist (SR) data set, was collected using an initial Twitter search followed by analysis and filtering by the authors and their team who identified 17 common phrases, hashtags, and users that were indicative of abusive speech. BIBREF4 collected the HATE dataset by searching for tweets using a lexicon provided by Hatebase.org. The final data set we used, which we call HAR, was collected by BIBREF9 ; we removed all retweets reducing the dataset to 20,000 tweets. Tweets were labeled as “Harrassing” or “Non-Harrassing”; hate speech was not explicitly labeled, but treated as an unlabeled subset of the broader “Harrassing” category BIBREF9 ."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1809.10644_abstract_0",
+          "paper_id": "1809.10644",
+          "section": "Abstract",
+          "text": "We present a neural-network based approach to classifying online hate speech in general, as well as racist and sexist speech in particular. Using pre-trained word embeddings and max/mean pooling from simple, fully-connected transformations of these embeddings, we are able to predict the occurrence of hate speech on three commonly used publicly available datasets. Our models match or outperform state of the art F1 performance on all three datasets using significantly fewer parameters and minimal feature preprocessing compared to previous methods."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1809.10644_12_10_0",
+          "paper_id": "1809.10644",
+          "section": "Preprocessing",
+          "text": "We did analysis on a validation set across multiple datasets to find that the \"Tokenize\" scheme was by far the best. We believe that keeping the case in tact provides useful information about the user. For example, saying something in all CAPS is a useful signal that the model can take advantage of."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1809.10644_7_1_0",
+          "paper_id": "1809.10644",
+          "section": "Experimental Setup",
+          "text": "All of our results are produced from 10-fold cross validation to allow comparison with previous results. We trained a logistic regression baseline model (line 1 in Table TABREF10 ) using character ngrams and word unigrams using TF*IDF weighting BIBREF13 , to provide a baseline since HAR has no reported results. For the SR and HATE datasets, the authors reported their trained best logistic regression model's results on their respective datasets."
+        },
+        {
+          "citation_id": "C6",
+          "chunk_id": "1809.10644_10_0_0",
+          "paper_id": "1809.10644",
+          "section": "Conclusion",
+          "text": "Despite minimal tuning of hyper-parameters, fewer weight parameters, minimal text preprocessing, and no additional metadata, the model performs remarkably well on standard hate speech datasets. Our clustering analysis adds interpretability enabling inspection of results."
+        }
+      ]
+    },
+    {
+      "question_idx": 531,
+      "paper_id": "2001.01589",
+      "question": "How does the word segmentation method work?",
+      "answer": "Morphological Word Segmentation on Agglutinative Languages for Neural Machine Translation Section: Approach Evidence: [C1] Paper: Morphological Word Segmentation on Agglutinative Languages for Neural Machine Translation Section: Approach:: Morpheme Segmentation on Agglutinative Languages for Neural Machine Translation Section: Approach:: Morpheme Segmentation on Agglutinative Languages for Neural Machine Translation Section: Approach:: Morpheme Segmentation on Agglutinative Languages for Neural Machine Translation Section:",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "2001.01589_1_0_0",
+          "paper_id": "2001.01589",
+          "section": "Approach",
+          "text": "We will elaborate two popular word segmentation methods and our newly proposed segmentation strategies in this section. The two popular segmentation methods are morpheme segmentation BIBREF4 and Byte Pair Encoding (BPE) BIBREF5. After word segmentation, we additionally add an specific symbol behind each separated subword unit, which aims to assist the NMT model to identify the morpheme boundaries and capture the semantic information effectively. The sentence examples with different segmentation strategies for Turkish-English machine translation task are shown in Table 1."
+        }
+      ]
+    },
+    {
+      "question_idx": 284,
+      "paper_id": "1704.05572",
+      "question": "Are the OpenIE extractions all triples?",
+      "answer": "[C1]",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1704.05572_13_0_0",
+          "paper_id": "1704.05572",
+          "section": "Using Open IE tuples with TableILP",
+          "text": "We create an additional table in TableILP with all the tuples in $T$ . Since TableILP uses fixed-length $(subject; predicate; object)$ triples, we need to map tuples with multiple objects to this format. For each object, $O_i$ in the input Open IE tuple $(S; P; O_1; O_2 ldots )$ , we add a triple $(S; P; O_i)$ to this table."
+        }
+      ]
+    },
+    {
+      "question_idx": 2510,
+      "paper_id": "2003.04973",
+      "question": "What were the model's results on flood detection?",
+      "answer": "[C1] Paper: Localized Flood DetectionWith Minimal Labeled Social Media Data Using Transfer Learning Section: Experimental Results and Discussion Evidence: [C2] Paper: Localized Flood DetectionWith Minimal Labeled Social Media Data Using Transfer Learning Section: Experimental Results and Discussion Evidence: [C3] Paper: Localized Flood DetectionWith Minimal Labeled Social Media Data Using Transfer Learning Section: Experimental Results and Discussion Evidence: [C4] Paper: Localized Flood DetectionWith Minimal Labeled Social Media Data Using Transfer Learning",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "2003.04973_6_1_0",
+          "paper_id": "2003.04973",
+          "section": "Experimental Results and Discussion",
+          "text": "We have used the following hardware for the experimentation: Windows 10 Education desktop consisting of intel core i-7 processor and 16GB RAM. We have used python 3.6 and Google colab notebook to execute our model and obtained the results discussed below: The train and test data have divided into 70-30 ratio and we got these results as shown in Table TABREF17 for the individual dataset and the combination of both. The pre-trained network was already trained and we used the target data Queensland flood which provided 96% accuracy with 0.118 Test loss in only 11 seconds provided we used only 70% of training labeled data. The second target data is Alberta flood with the same configuration of train-test split which provided 95% accuracy with 0.118 Test loss in just 19 seconds. As we can see it takes very less time to work with 20,000 of tweets (combined) and at times of emergency it can handle a huge amount of unlabeled data to classify into meaningful categories in minutes."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "2003.04973_6_0_0",
+          "paper_id": "2003.04973",
+          "section": "Experimental Results and Discussion",
+          "text": "In this section, we will discuss our experimental results of the text classification. As described above in the methodology section that our source domain model comes from the ULMFiT and the target domain data is Queensland flood data which has almost 10,000 tweets labeled as flood Related and Unrelated. The pre-train ULMFiT model uses the AWD-LSTM language model with embedding size of 400, 3 layers, 1150 hidden activations per layer with a batch size of 70 and a back propagation through time (BPTT) BIBREF19. Dropout here has been used as 0.7 to language model learner and 0.7 to text classifier learner. A base learning rate of 0.01 for LM fine-tuning and multiple values ranging from 0.00001 to 0.1 of learning rate have been used for target classifier fine-tuning for various instances. We have used gradual unfreezing of the model layers in this case to avoid the risk of catastrophic forgetting. It starts fine-tuning of the last layer (minimal general knowledge) to the next lower layer on wards in every iterations to attain the highest performance of the model."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "2003.04973_6_3_0",
+          "paper_id": "2003.04973",
+          "section": "Experimental Results and Discussion",
+          "text": "There are some more measures for accessing the quality of the classification such as training/testing loss and average precision to avoid the bias in the accuracy. Thus, Figure FIGREF19 shows the learning rate adjusting according to the target classifier model, showing with the specific learning rate it achieves the low amount of loss which is called as the slanted triangular Learning rate. Figure FIGREF19 shows the Precision-Recall curve for a particular classification instance where the average Precision is 0.94. It shows that the overall quality of the classification is fairly good and does not favor one class over another."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "2003.04973_6_2_0",
+          "paper_id": "2003.04973",
+          "section": "Experimental Results and Discussion",
+          "text": "Here, Our focus is localized flood detection thus we are not merging multiple datasets, we will leave the combination for our future work and staying with one Queensland flood data and explore that in details. As it can be seen in Table TABREF18 that event with the 5% of data which is only 500 labeled tweets as target labeled data the model can adapt and fine-tuned the classification model wit 95% accuracy. This model is very efficient and effective when we have a time-sensitive application and instead of training a model from scratch with huge data we can use the pre-trained model and successfully applies to the target domain application. The Table TABREF18 also depicts that even with the very small labeled training data the model was able to achieve the accuracy almost equivalent to the 80% of the training data. There is generally a direct relation which says the more training data is the better but here increased labeled data the accuracy did not contribute significantly towards the accuracy improvement."
+        }
+      ]
+    },
+    {
+      "question_idx": 235,
+      "paper_id": "1904.05584",
+      "question": "Which similarity datasets do they use?",
+      "answer": "[C1] Paper: Gating Mechanisms for Combining Character and Word-level Word Representations: An Empirical Study Section: Word Similarity Evidence: [C2] Paper: Gating Mechanisms for Combining Character and Word-level Word Representations: An Empirical Study Section: Word Similarity Evidence: [C3] Paper: Gating Mechanisms for Combining Character and Word-level Word Representations: An Empirical Study Section: Word Similarity Evidence: [C4] Paper: Gating Mechanisms for Combining Character and Word-level Word Representations:",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1904.05584_7_6_0",
+          "paper_id": "1904.05584",
+          "section": "Word Similarity",
+          "text": "table:word-similarity-dataset lists the word-similarity datasets and their corresponding reference. As mentioned in subsec:datasets, all the word-similarity datasets contain pairs of words annotated with similarity or relatedness scores, although this difference is not always explicit. Below we provide some details for each."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1904.05584_7_16_0",
+          "paper_id": "1904.05584",
+          "section": "Word Similarity",
+          "text": "WS353S is another subset of WS353 containing 203 word pairs annotated with similarity scores. This dataset is composed by the union of similar and unrelated pairs, as described previously."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1904.05584_7_11_0",
+          "paper_id": "1904.05584",
+          "section": "Word Similarity",
+          "text": "RW contains 2034 pairs of words annotated with similarity scores in a scale from 0 to 10. The words included in this dataset were obtained from Wikipedia based on their frequency, and later filtered depending on their WordNet synsets, including synonymy, hyperonymy, hyponymy, holonymy and meronymy. This dataset was created with the purpose of testing how well models can represent rare and complex words."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1904.05584_6_3_0",
+          "paper_id": "1904.05584",
+          "section": "Datasets",
+          "text": "To face the previous problem, we tested our methods in a wide variety of datasets, including some that explicitly model relatedness (WS353R), some that explicitly consider similarity (WS353S, SimLex999, SimVerb3500), and some where the distinction is not clear (MEN, MTurk287, MTurk771, RG, WS353). We also included the RareWords (RW) dataset for evaluating the quality of rare word representations. See appendix:datasets for a more complete description of the datasets we used."
+        }
+      ]
+    },
+    {
+      "question_idx": 1747,
+      "paper_id": "1806.04524",
+      "question": "Which two schemes are used?",
+      "answer": "[C1] Paper: Learning to Automatically Generate Fill-In-The-Blank Quizzes Section: Abstract Evidence: [C2] Paper: Learning to Automatically Generate Fill-In-The-Blank Quizzes Section: Abstract Evidence: [C3] Paper: Learning to Automatically Generate Fill-In-The-Blank Quizzes Section: Abstract Evidence: [C4] Paper: Learning to Automatically Generate Fill-In-The-Blank Quizzes Section: Proposed Approach Evidence: [C5] Paper:",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1806.04524_8_0_0",
+          "paper_id": "1806.04524",
+          "section": "Conclusions",
+          "text": "In this paper we have formalized the problem of automatic fill-on-the-blanks quiz generation using two well-defined learning schemes: sequence classification and sequence labeling. We have also proposed concrete architectures based on LSTMs to tackle the problem in both cases."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1806.04524_abstract_0",
+          "paper_id": "1806.04524",
+          "section": "Abstract",
+          "text": "In this paper we formalize the problem automatic fill-in-the-blank question generation using two standard NLP machine learning schemes, proposing concrete deep learning models for each. We present an empirical study based on data obtained from a language learning platform showing that both of our proposed settings offer promising results."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1806.04524_6_1_0",
+          "paper_id": "1806.04524",
+          "section": "Sequence Labeling",
+          "text": "For evaluation, as accuracy would be extremely unbalanced given the nature of the blanking scheme —there is only one positive-class example on each sentence— we use Precision, Recall and F1-Score over the positive class for development and evaluation. Table TABREF11 summarizes our obtained results."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1806.04524_2_0_0",
+          "paper_id": "1806.04524",
+          "section": "Proposed Approach",
+          "text": "We formalize the problem of automatic fill-on-the-blanks quiz generation using two different perspectives. These are designed to match with specific machine learning schemes that are well-defined in the literature. In both cases. we consider a training corpus of INLINEFORM0 pairs INLINEFORM1 where INLINEFORM2 is a sequence of INLINEFORM3 tokens and INLINEFORM4 is an index that indicates the position that should be blanked inside INLINEFORM5 ."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1806.04524_8_1_0",
+          "paper_id": "1806.04524",
+          "section": "Conclusions",
+          "text": "We have presented an empirical study in which we test the proposed architectures in the context of a language learning platform. Our results show that both the0 proposed training schemes seem to offer fairly good results, with an Accuracy/F1-score of nearly 90%. We think this sets a clear future research direction, showing that it is possible to transition from a heavily hand-crafted approach for AQG to a learning-based approach on the base of examples derived from the platform on unlabeled data. This is specially important in the context of adaptive learning, where the goal is to effectively provide an tailored and flexible experience in terms of style and difficulty"
+        }
+      ]
+    },
+    {
+      "question_idx": 2272,
+      "paper_id": "2004.01670",
+      "question": "Have any baseline model been trained on this abusive language dataset?",
+      "answer": "[C1] Paper: Directions in Abusive Language Training Data: Garbage In, Garbage Out Section: Analysis of training datasets :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "2004.01670_11_0_0",
+          "paper_id": "2004.01670",
+          "section": "Analysis of training datasets ::: The content of training datasets ::: Class distribution and sampling",
+          "text": "Class distribution is an important, although often under-considered, aspect of the design of training datasets. Datasets with little abusive content will lack linguistic variation in terms of what is abusive, thereby increasing the risk of overfitting. More concerningly, the class distribution directly affects the nature of the engineering task and how performance should be evaluated. For instance, if a dataset is 70% hate speech then a zero-rule classification system (i.e. where everything is categorised as hate speech) will achieve 70% precision and 100% recall. This should be used as a baseline for evaluating performance: 80% precision is less impressive compared with this baseline. However, 80% precision on an evenly balanced dataset would be impressive. This is particularly important when evaluating the performance of ternary classifiers, when classes can be considerably imbalanced."
+        }
+      ]
+    },
+    {
+      "question_idx": 1427,
+      "paper_id": "1903.07398",
+      "question": "Which dataset(s) do they evaluate on?",
+      "answer": "[C1] Paper: Deep Text-to-Speech System with Seq2Seq Model Section: Evaluation Metrics Evidence: [C2] Paper: Deep Text-to-Speech System with Seq2Seq Model Section: Experiment Dataset Evidence: [C3] Paper: Deep Text-to-Speech System with Seq2Seq Model Section: Experiment Dataset Evidence: [C4] Paper: Deep Text-to-Speech System with Seq2Seq Model Section: Experiment Dataset Evidence: [",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1903.07398_13_1_0",
+          "paper_id": "1903.07398",
+          "section": "Evaluation Metrics",
+          "text": "Typical TTS system evaluation is done with mean opinion score (MOS). To compute this score, many samples of a TTS system is given to human evaluators and rated on a score from 1 (Bad) to 5 (Excellent). the MOS is then computed as the arithmetic mean of these score: DISPLAYFORM0"
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1903.07398_13_0_0",
+          "paper_id": "1903.07398",
+          "section": "Evaluation Metrics",
+          "text": "We decide to evaluate our model against previous baselines on two fronts, Mean Opnion Score (MOS) and training speed."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1903.07398_13_3_0",
+          "paper_id": "1903.07398",
+          "section": "Evaluation Metrics",
+          "text": "For TTS models from google and Baidu, they utilized Amazon mechanical Turk to collect and generate MOS score from larger number of workers. However due to our limited resources, we chose to collect MOS score from friends and families (total 6 people)."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1903.07398_11_0_0",
+          "paper_id": "1903.07398",
+          "section": "Experiment Dataset",
+          "text": "The open source LJSpeech Dataset was used to train our TTS model. This dataset contains around 13k text,audio> pairs of a single female english speaker collect from across 7 different non-fictional books. The total training data time is around 21 hours of audio."
+        }
+      ]
+    },
+    {
+      "question_idx": 130,
+      "paper_id": "2001.05284",
+      "question": "What are the series of simple models?",
+      "answer": "[C1] Paper: Improving Spoken Language Understanding By Exploiting ASR N-best Hypotheses Section: Abstract Evidence: [C2] Paper: Improving Spoken Language Understanding By Exploiting ASR N-best Hypotheses Section: Baseline, Oracle and Direct Models ::: Direct Models Evidence: [C3] Paper: Improving Spoken Language Understanding By Exploiting ASR N-best Hypotheses Section: Baseline, Oracle and Direct Models ::: Direct Models Evidence: [C4] Paper: Improving Spoken Language Understanding By",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "2001.05284_abstract_0",
+          "paper_id": "2001.05284",
+          "section": "Abstract",
+          "text": "In a modern spoken language understanding (SLU) system, the natural language understanding (NLU) module takes interpretations of a speech from the automatic speech recognition (ASR) module as the input. The NLU module usually uses the first best interpretation of a given speech in downstream tasks such as domain and intent classification. However, the ASR module might misrecognize some speeches and the first best interpretation could be erroneous and noisy. Solely relying on the first best interpretation could make the performance of downstream tasks non-optimal. To address this issue, we introduce a series of simple yet efficient models for improving the understanding of semantics of the input speeches by collectively exploiting the n-best speech interpretations from the ASR module."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "2001.05284_2_0_0",
+          "paper_id": "2001.05284",
+          "section": "Baseline, Oracle and Direct Models ::: Direct Models",
+          "text": "Besides the Baseline and Oracle, where only ASR 1-best hypothesis is considered, we also perform experiments to utilize ASR $n$-best hypotheses during evaluation. The models evaluating with $n$-bests and a BM (pre-trained on transcription) are called Direct Models (in Fig. FIGREF7):"
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "2001.05284_2_1_0",
+          "paper_id": "2001.05284",
+          "section": "Baseline, Oracle and Direct Models ::: Direct Models",
+          "text": "Majority Vote. We apply the BM model on each hypothesis independently and combine the predictions by picking the majority predicted label, i.e. Music."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "2001.05284_2_5_0",
+          "paper_id": "2001.05284",
+          "section": "Baseline, Oracle and Direct Models ::: Direct Models",
+          "text": "Rerank (Oracle). Since the current rerank models (e.g., BIBREF1, BIBREF3, BIBREF4) attempt to select the hypothesis most similar to transcription, we propose the Rerank (Oracle), which picks the hypothesis with the smallest edit distance to transcription (assume it is the $a$-th best) during evaluation and uses its corresponding prediction."
+        }
+      ]
+    },
+    {
+      "question_idx": 1464,
+      "paper_id": "1911.03562",
+      "question": "How many papers are used in experiment?",
+      "answer": "[C6] Paper: The State of NLP Literature: A Diachronic Analysis of the ACL Anthology Section: Size",
+      "cited_ids": [
+        "C6"
+      ],
+      "valid_ids": [
+        "C6"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C6",
+          "chunk_id": "1911.03562_1_11_0",
+          "paper_id": "1911.03562",
+          "section": "Size",
+          "text": "Q. How many journal papers exist in the AA? How many main conference papers? How many workshop papers?"
+        }
+      ]
+    },
+    {
+      "question_idx": 1176,
+      "paper_id": "1909.13362",
+      "question": "What are the datasets used for the task?",
+      "answer": "[C1] Paper: Language-Agnostic Syllabification with Neural Sequence Labeling Section: Materials::: Datasets",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1909.13362_8_2_0",
+          "paper_id": "1909.13362",
+          "section": "Materials ::: Datasets",
+          "text": "For each dataset used to evaluate the proposed model, we compare our results with published accuracies of existing syllabification systems. Table TABREF21 shows the performance of well known and state of the art syllabifiers for each dataset. Liang's hyphenation algorithm is commonly known for its usage in . The patgen program was used to learn the rules of syllable boundaries BIBREF39. What we call Entropy CRF is a method particular to Manipuri; a rule-based component estimates the entropy of phones and phone clusters while a data-driven CRF component treats syllabification as a sequence modeling task BIBREF35."
+        }
+      ]
+    },
+    {
+      "question_idx": 95,
+      "paper_id": "2002.06644",
+      "question": "Which experiments are perfomed?",
+      "answer": "[C1] Paper: Towards Detection of Subjective Bias using Contextualized Word Embeddings Section: Experiments ::: Experimental Results Evidence: [C2] Paper: Towards Detection of Subjective Bias using Contextualized Word Embeddings Section: Experiments ::: Experimental Results Evidence: [C3] Paper: Towards Detection of Subjective Bias using Contextualized Word Embeddings Section: Experiments ::: Dataset and",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "2002.06644_5_0_0",
+          "paper_id": "2002.06644",
+          "section": "Experiments ::: Experimental Results",
+          "text": "tab:experimental-results shows the performance of different models on the WNC corpus evaluated on the following four metrics: Precision, Recall, F1, and Accuracy. Our proposed methodology, the use of finetuned optimized BERT based models, and BERT-based ensemble models outperform the baselines for all the metrics."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "2002.06644_5_1_0",
+          "paper_id": "2002.06644",
+          "section": "Experiments ::: Experimental Results",
+          "text": "Among the optimized BERT based models, $RoBERTa_large$ outperforms all other non-ensemble models and the baselines for all metrics. It further achieves a maximum recall of $0.681$ for all the proposed models. We note that DistillRoBERTa, a distilled model, performs competitively, achieving $69.69%$ accuracy, and $0.672$ F1 score. This observation shows that distilled pretrained models can replace their undistilled counterparts in a low-computing environment."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "2002.06644_4_0_0",
+          "paper_id": "2002.06644",
+          "section": "Experiments ::: Dataset and Experimental Settings",
+          "text": "We perform our experiments on the WNC dataset open-sourced by the authors of BIBREF2. It consists of aligned pre and post neutralized sentences made by Wikipedia editors under the neutral point of view. It contains $180k$ biased sentences, and their neutral counterparts crawled from $423,823$ Wikipedia revisions between 2004 and 2019. We randomly shuffled these sentences and split this dataset into two parts in a $90:10$ Train-Test split and perform the evaluation on the held-out test dataset."
+        }
+      ]
+    },
+    {
+      "question_idx": 2529,
+      "paper_id": "1601.04012",
+      "question": "Which datasets are used in this work?",
+      "answer": "[C1] Paper: Detecting and Extracting Events from Text Documents Section: Extracting Events Evidence: [C2] Paper: Detecting and Extracting Events from Text Documents Section: Determining Event Coreference",
+      "cited_ids": [
+        "C1",
+        "C2"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1601.04012_19_15_0",
+          "paper_id": "1601.04012",
+          "section": "Extracting Events",
+          "text": "The TempEval-3 dataset was mostly automatically generated, using a temporal merging system. The half-million token text corpus from English Gigaword2 was automatically annotated using TIPSem, TIPSem-B BIBREF140 and TRIOS BIBREF152 . These systems were re-trained on the TimeBank and AQUAINT corpus, using the TimeML temporal relation set. The outputs of these three state-of-the-art system were merged using a merging algorithm BIBREF151 . The dataset used comprised about 500K tokens of “silver\" standard data and about 100K tokens of “gold\" standard data for training, compared to the corpus of roughly 50K tokens corpus used in TempEval 1 and 2."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1601.04012_20_27_0",
+          "paper_id": "1601.04012",
+          "section": "Determining Event Coreference",
+          "text": "For the experiments, Cybulska and Vossen use the ECB+ dataset BIBREF191 . The ECB+ corpus contains a new corpus component, consisting of 502 texts, describing different instances of event types. They provide results in terms of several metrics: recall, precision and F-score, MUC BIBREF192 , B3 BIBREF184 , mention-based CEAF BIBREF185 , BLANC BIBREF193 , and CoNLL F1 BIBREF194 , and find that the introduction of the granularity concept into similarity computation improves results for every metric."
+        }
+      ]
+    },
+    {
+      "question_idx": 1876,
+      "paper_id": "1710.02772",
+      "question": "What other solutions do they compare to?",
+      "answer": "[C1] Paper: Smarnet: Teaching Machines to Read and Comprehend Like Human Section: Answer Selection with Checking Mechanism",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1710.02772_5_6_0",
+          "paper_id": "1710.02772",
+          "section": "Answer Selection with Checking Mechanism",
+          "text": "For insurance, we obtain two groups of predicted answer span INLINEFORM0 and INLINEFORM1 . We then apply a checking strategy to compare the twice answer. This process is quite similar to human's behavior, people often reread the passage and may draw some different answers. Thus they need to compare the alternative answers and finally consider a best one. Here we employ the weighted sum of twice answer prediction indices to make the final decision: INLINEFORM2"
+        }
+      ]
+    },
+    {
+      "question_idx": 499,
+      "paper_id": "1912.00819",
+      "question": "How many models were used?",
+      "answer": "ANSWER: [C1]",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1912.00819_3_5_0",
+          "paper_id": "1912.00819",
+          "section": "Annotation of Emotional Dialogue Acts ::: Neural Model Annotators",
+          "text": "Context 3 DANA is a context model that uses three utterances similar to the previous models, but the utterance representations combine both features from the Context 1 and Context 2 models (con1 and con2 together in Figure FIGREF10). Hence, the Context 3 DANA model combines features of almost all the previous four models to provide the recognition of the dialogue acts. This model achieves 75.91% accuracy on the SwDA corpus test set."
+        }
+      ]
+    },
+    {
+      "question_idx": 2320,
+      "paper_id": "1703.02507",
+      "question": "Which other unsupervised models are used for comparison?",
+      "answer": "[C1] Paper: Unsupervised Learning of Sentence Embeddings using Compositional n-Gram Features Section: Table 7 Evidence: [C2] Paper: Unsupervised Learning of Sentence Embeddings using Compositional n-Gram Features Section: Table 4 Evidence: [C3] Paper: Unsupervised Learning of Sentence Embeddings using Compositional n-Gram Features Section: Unsupervised Models Depending on Sentence Ordering Evidence: [C4] Paper: Unsupervised Learning of Sentence Embe",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1703.02507_float_7_0",
+          "paper_id": "1703.02507",
+          "section": "Table 7",
+          "text": "Table 7: Unsupervised Evaluation: Comparison of the performance of different Sent2Vec models with semi-supervised/supervised models on Spearman/Pearson correlation measures. An underline indicates the best performance for the dataset and Sent2Vec model performances are bold if they perform as well or better than all other non-Sent2Vec models, including those presented in Table 2."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1703.02507_11_10_0",
+          "paper_id": "1703.02507",
+          "section": "Results and Discussion",
+          "text": "In order to facilitate a more detailed comparison, we also evaluated the unsupervised Glove + WR embeddings on downstream supervised tasks and compared them to our twitter models. To use BIBREF4 's method in a supervised setup, we precomputed and stored the common discourse vector INLINEFORM0 using 2 million random Wikipedia sentences. On an average, our models outperform their unsupervised models by a significant margin, this despite the fact that they used GloVe embeddings trained on larger corpora than ours (42 times larger). Our models also outperform their semi-supervised PSL + WR model. This indicates our model learns a more precise weighing scheme than the static one proposed by BIBREF4 ."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1703.02507_float_3_0",
+          "paper_id": "1703.02507",
+          "section": "Table 4",
+          "text": "Table 4: Comparison of the performance of the unsupervised and semi-supervised sentence embeddings by (Arora et al., 2017) with our models. Unsupervised comparisons are in terms of Pearson’s correlation, while comparisons on supervised tasks are stating the average described in Table 1."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1703.02507_11_9_0",
+          "paper_id": "1703.02507",
+          "section": "Results and Discussion",
+          "text": "In Table TABREF22 , we report an experimental comparison to their model on unsupervised tasks. In the table, the suffix W indicates that their down-weighting scheme has been used, while the suffix R indicates the removal of the first principal component. They report values of INLINEFORM0 as giving the best results and used INLINEFORM1 for all their experiments. We observe that our results are competitive with the embeddings of BIBREF4 for purely unsupervised methods. It is important to note that the scores obtained from supervised task-specific PSL embeddings trained for the purpose of semantic similarity outperform our method on both SICK and average STS 2014, which is expected as our model is trained purely unsupervised."
+        }
+      ]
+    },
+    {
+      "question_idx": 1393,
+      "paper_id": "1809.02494",
+      "question": "Which two datasets does the resource come from?",
+      "answer": "[C1] and [C2]",
+      "cited_ids": [
+        "C1",
+        "C2"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1809.02494_1_0_0",
+          "paper_id": "1809.02494",
+          "section": "The resource and its interest",
+          "text": "The resource is composed of data from two different surveys. In both surveys subjects were asked to draw on a map (displayed under a Mercator projection) a polygon representing a given geographical descriptor, in the context of the geography of Galicia in Northwestern Spain (see Fig. FIGREF1 ). However, the surveys were run with different purposes, and the subject groups that participated in each survey and the list of descriptors provided were accordingly different."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1809.02494_abstract_0",
+          "paper_id": "1809.02494",
+          "section": "Abstract",
+          "text": "We present a data resource which can be useful for research purposes on language grounding tasks in the context of geographical referring expression generation. The resource is composed of two data sets that encompass 25 different geographical descriptors and a set of associated graphical representations, drawn as polygons on a map by two groups of human subjects: teenage students and expert meteorologists."
+        }
+      ]
+    },
+    {
+      "question_idx": 1713,
+      "paper_id": "1904.04055",
+      "question": "What experiments are presented?",
+      "answer": "[C1] Paper: Evaluating KGR10 Polish word embeddings in the recognition of temporal expressions using BiLSTM-CRF Section: Experiments and Results Evidence: [C2] Paper: Evaluating KGR10 Polish word embeddings in the recognition of temporal expressions using BiLSTM-CRF Section: Experiments and Results Evidence: [C3] Paper: Evaluating KGR10 Polish word embeddings in the recognition of temporal expressions using BiLSTM-CRF Section: Experiments and Results Evidence: [C",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1904.04055_7_1_0",
+          "paper_id": "1904.04055",
+          "section": "Experiments and Results",
+          "text": "We trained the final models using the train set and we evaluated it using the test set, which was the reproduction of analysis performed in articles BIBREF37 , BIBREF38 . The division is presented in Table TABREF16 . We used BiLSTM+CRF classifier as in previous work BIBREF12 . We used precision, recall and F1 metrics from the classic NER task BIBREF12 , where true positive system answer has the same boundaries and type as annotation in gold data set. We evaluated all 17 word embeddings models using these metrics. The results are presented in Tables TABREF17 , TABREF18 and TABREF19 ."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1904.04055_7_0_0",
+          "paper_id": "1904.04055",
+          "section": "Experiments and Results",
+          "text": "Experiments were carried out by the method proposed in BIBREF27 . The first part is described as Task A, the purpose of which is to identify the boundaries of timexes and assign them to one of the following classes: date, time, duration, set."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1904.04055_7_2_0",
+          "paper_id": "1904.04055",
+          "section": "Experiments and Results",
+          "text": "We chose the best 3 results from each word embeddings group (EE, EP, EC) from Table TABREF19 presenting F1-scores for all models. Then we evaluated these results using more detailed measures for timexes, presented in BIBREF27 . The following measures were used to evaluate the quality of boundaries and class recognition, so-called strict match: strict precision (Str.P), strict recall (Str.R) and strict F1-score (Str.F1). A relaxed match (Rel.P, Rel.R, Rel.F1) evaluation has also been carried out to determine whether there is an overlap between the system entity and gold entity, e.g. [Sunday] and [Sunday morning] BIBREF27 . If there was an overlap, a relaxed type F1-score (Type.F1) was calculated BIBREF27 . The results are presented in Table TABREF20 ."
+        }
+      ]
+    },
+    {
+      "question_idx": 1461,
+      "paper_id": "1911.03562",
+      "question": "Which 5 languages appear most frequently in AA paper titles?",
+      "answer": "[C1] Paper: The State of NLP Literature: A Diachronic Analysis of the ACL Anthology Section: Figure 11",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1911.03562_float_10_0",
+          "paper_id": "1911.03562",
+          "section": "Figure 11",
+          "text": "Figure 11 A treemap of the 122 languages arranged alphabetically and shaded such that languages that appear more often in AA paper titles have a darker shade of green."
+        }
+      ]
+    },
+    {
+      "question_idx": 478,
+      "paper_id": "1909.06762",
+      "question": "What were the baseline systems?",
+      "answer": "[C1] Paper: Entity-Consistent End-to-end Task-Oriented Dialogue System with KB Retriever Section: Training the KB-Retriever ::: Baseline Models [C2] Paper: Entity-Consistent End-to-end Task-Oriented Dialogue System with KB Retriever Section: Training the KB-Retriever ::: Baseline Models [C3] Paper: Entity-Consistent End-to-end Task-Oriented Dialogue System with KB Retrieve",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1909.06762_19_2_0",
+          "paper_id": "1909.06762",
+          "section": "Training the KB-Retriever ::: Baseline Models",
+          "text": "Ptr-UNK BIBREF23: Ptr-UNK is the model which augments a sequence-to-sequence architecture with attention-based copy mechanism over the encoder context."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1909.06762_19_1_0",
+          "paper_id": "1909.06762",
+          "section": "Training the KB-Retriever ::: Baseline Models",
+          "text": "Attn seq2seq BIBREF22: A model with simple attention over the input context at each time step during decoding."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1909.06762_19_0_0",
+          "paper_id": "1909.06762",
+          "section": "Training the KB-Retriever ::: Baseline Models",
+          "text": "We compare our model with several baselines including:"
+        }
+      ]
+    },
+    {
+      "question_idx": 1168,
+      "paper_id": "1908.08593",
+      "question": "In which certain heads was attention disabled in experiments?",
+      "answer": "[C1]",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1908.08593_14_0_0",
+          "paper_id": "1908.08593",
+          "section": "Experiments ::: Disabling self-attention heads",
+          "text": "Since there does seem to be a certain degree of specialization for different heads, we investigated the effects of disabling different heads in BERT and the resulting effects on task performance. Since BERT relies heavily on the learned attention weights, we define disabling a head as modifying the attention values of a head to be constant $a = frac1L$ for every token in the input sentence, where $L$ is the length of the sentence. Thus, every token receives the same attention, effectively disabling the learned attention patterns while maintaining the information flow of the original model. Note that by using this framework, we can disable an arbitrary number of heads, ranging from a single head per model to the whole layer or multiple layers."
+        }
+      ]
+    },
+    {
+      "question_idx": 1466,
+      "paper_id": "1912.10435",
+      "question": "What hyperparameters have been tuned?",
+      "answer": "[C1] Paper: BERTQA -- Attention on Steroids Section: Methods ::: Hyperparameter Tuning Evidence: [C2] Paper: BERTQA -- Attention on Steroids Section: Methods ::: Hyperparameter Tuning Evidence: Max Sequence length - After initial experiments with default sequence length (context + query token) 384, we switched to a sequence length of 512. This gave us a 0.6 F1 improvement on our model.",
+      "cited_ids": [
+        "C1",
+        "C2"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1912.10435_7_0_0",
+          "paper_id": "1912.10435",
+          "section": "Methods ::: Hyperparameter Tuning",
+          "text": "Hyperparameter tuning has been an on-going process for our experiments. Here are the following hyperparameters we have tweaked and tuned for on Bert Base:"
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1912.10435_7_2_0",
+          "paper_id": "1912.10435",
+          "section": "Methods ::: Hyperparameter Tuning",
+          "text": "Max Sequence length - After initial experiments with default sequence length (context + query token) 384, we switched to a sequence length of 512. This gave us a 0.6 F1 improvement on our model."
+        }
+      ]
+    },
+    {
+      "question_idx": 1178,
+      "paper_id": "1909.13362",
+      "question": "Which models achieve state-of-the-art performances?",
+      "answer": "[C1]",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1909.13362_14_0_0",
+          "paper_id": "1909.13362",
+          "section": "Conclusion",
+          "text": "We proposed a sequential neural network model that is capable of syllabifying phonetic sequences. This model is independent of any hand-crafted linguistic knowledge. We showed that this model performs at or near state of the art levels on a variety of datasets sampled from two Indo-European, one Sino-Tibetan, and an apparently family-less language. Specifically, the proposed model achieved accuracies higher than any other we could find on datasets from Dutch, Italian, French, and Basque languages and close to the best-reported accuracy for English and Manipuri. Evaluating the performance of the syllabifier across diverse languages provides strong evidence that the proposed model is language-agnostic."
+        }
+      ]
+    },
+    {
+      "question_idx": 763,
+      "paper_id": "1607.06275",
+      "question": "What are the baselines?",
+      "answer": "[C1] Dataset and Neural Recurrent Sequence Labeling Model for Open-Domain Factoid Question Answering Section: Baselines Evidence: [C2] Dataset and Neural Recurrent Sequence Labeling Model for Open-Domain Factoid Question Answering Section: Baselines Evidence: [C3] Dataset and Neural Recurrent Sequence Labeling Model for Open-Domain Factoid Question Answering Section: Baselines Evidence: [C4] Dataset and Neural Recurrent Sequence Labeling Model for Open-Domain Factoid Question",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1607.06275_9_1_0",
+          "paper_id": "1607.06275",
+          "section": "Baselines",
+          "text": "MemN2N BIBREF12 is an end-to-end trainable version of memory networks BIBREF9 . It encodes question and evidence with a bag-of-word method and stores the representations of evidences in an external memory. A recurrent attention model is used to retrieve relevant information from the memory to answer the question."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1607.06275_12_0_0",
+          "paper_id": "1607.06275",
+          "section": "Comparison with Baselines",
+          "text": "As the baselines can only predict one-word answers, we only do experiments on the one-word answer subset of WebQA, i.e. only questions with one-word answers are retained for training, validation and test. As shown in Table TABREF23 , our model achieves significant higher F1 scores than all the baselines."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1607.06275_9_3_0",
+          "paper_id": "1607.06275",
+          "section": "Baselines",
+          "text": "The key difference between our model and the two readers is that they produce answer by doing classification over a large vocabulary, which is computationally expensive and has difficulties in handling unseen words. However, as our model uses an end-to-end trainable sequence labeling technique, it avoids both of the two problems by its nature."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1607.06275_9_2_0",
+          "paper_id": "1607.06275",
+          "section": "Baselines",
+          "text": "Attentive and Impatient Readers BIBREF6 use bidirectional LSTMs to encode question and evidence, and do classification over a large vocabulary based on these two encodings. The simpler Attentive Reader uses a similar way as our work to compute attention for the evidence. And the more complex Impatient Reader computes attention after processing each question word."
+        }
+      ]
+    },
+    {
+      "question_idx": 2281,
+      "paper_id": "1904.01608",
+      "question": "What are the citation intent labels in the datasets?",
+      "answer": "[C1] Paper: Structural Scaffolds for Citation Intent Classification",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1904.01608_6_2_0",
+          "paper_id": "1904.01608",
+          "section": "SciCite dataset",
+          "text": "Citation intent of sentence extractions was labeled through the crowdsourcing platform Figure Eight. We selected a sample of papers from the Semantic Scholar corpus, consisting of papers in general computer science and medicine domains. Citation contexts were extracted using science-parse. The annotators were asked to identify the intent of a citation, and were directed to select among three citation intent options: Method, ResultComparison and Background. The annotation interface also included a dummy option Other which helps improve the quality of annotations of other categories. We later removed instances annotated with the Other option from our dataset (less than 1% of the annotated data), many of which were due to citation contexts which are incomplete or too short for the annotator to infer the citation intent."
+        }
+      ]
+    },
+    {
+      "question_idx": 1160,
+      "paper_id": "1811.02076",
+      "question": "What datasets have this method been evaluated on?",
+      "answer": "[C1] Paper: Improving Span-based Question Answering Systems with Coarsely Labeled Data",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1811.02076_0_2_0",
+          "paper_id": "1811.02076",
+          "section": "Introduction",
+          "text": "We evaluate a multi-task approach and three algorithms that explicitly model the task dependencies. We perform experiments on document-level variants of the SQuAD dataset BIBREF1 . The contributions for our papers are:"
+        }
+      ]
+    },
+    {
+      "question_idx": 2073,
+      "paper_id": "1909.11297",
+      "question": "Which soft-selection approaches are evaluated?",
+      "answer": "[C1] Paper: Learning to Detect Opinion Snippet for Aspect-Based Sentiment Analysis Section: Model ::: Soft-Selection Approach [C2] Paper: Learning to Detect Opinion Snippet for Aspect-Based Sentiment Analysis Section: Model :: Soft-Selection Approach [C3] Paper: Learning to Detect Opinion Snippet for Aspect-Based Sentiment Analysis Section: Model :: Soft-Selection Approach [C4] Paper: Learning to Detect Opinion S",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1909.11297_4_0_0",
+          "paper_id": "1909.11297",
+          "section": "Model ::: Soft-Selection Approach",
+          "text": "To fairly compare the performance of soft-selection approaches with hard-selection approaches, we use the same word-aspect fusion results $T_S$ from BERT. We implement the attention mechanism by adopting the approach similar to the work BIBREF23."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1909.11297_16_0_0",
+          "paper_id": "1909.11297",
+          "section": "Conclusion",
+          "text": "In this paper, we propose a hard-selection approach for aspect-based sentiment analysis, which determines the start and end positions of the opinion snippet for a given input aspect. The deep associations between the sentence and aspect, and the long-term dependencies within the sentence are taken into consideration by leveraging the pre-trained BERT model. With the hard selection of the opinion snippet, our approach can alleviate the attention distraction problem of traditional attention-based soft-selection methods. Experimental results demonstrate the effectiveness of our method. Especially, our hard-selection approach outperforms soft-selection approaches significantly when handling multi-aspect sentences with different sentiment polarities."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1909.11297_4_2_0",
+          "paper_id": "1909.11297",
+          "section": "Model ::: Soft-Selection Approach",
+          "text": "where $W_2in mathbb RCtimes H$ and $bin mathbb RC$ are the weight matrix and bias vector respectively. $haty$ is the probability distribution on $C$ polarities. The polarity with highest probability is selected as the prediction."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1909.11297_0_7_0",
+          "paper_id": "1909.11297",
+          "section": "Introduction",
+          "text": "The experimental results demonstrate the effectiveness of our method and also our approach significantly outperforms soft-selection approaches on handling multi-aspect sentences."
+        }
+      ]
+    },
+    {
+      "question_idx": 39,
+      "paper_id": "1907.05664",
+      "question": "Which baselines did they compare?",
+      "answer": "[C1] Paper: Saliency Maps Generation for Automatic Text Summarization Section: The Task and the Model Evidence",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1907.05664_3_0_0",
+          "paper_id": "1907.05664",
+          "section": "The Model",
+          "text": "The baseline model is a deep sequence-to-sequence encoder/decoder model with attention. The encoder is a bidirectional Long-Short Term Memory(LSTM) cell BIBREF14 and the decoder a single LSTM cell with attention mechanism. The attention mechanism is computed as in BIBREF9 and we use a greedy search for decoding. We train end-to-end including the words embeddings. The embedding size used is of 128 and the hidden state size of the LSTM cells is of 254."
+        }
+      ]
+    },
+    {
+      "question_idx": 1158,
+      "paper_id": "1811.02076",
+      "question": "Will these findings be robust through different datasets and different question answering algorithms?",
+      "answer": "[C1] Paper: Improving Span-based Question Answering Systems with Coarsely Labeled Data [C2] Paper: Improving Span-based Question Answering Systems with Coarsely Labeled Data [C3] Paper: Improving Span-based Question Answering Systems with Coarsely Labeled Data [C4] Paper: Improving Span-based Question Answering Systems with Coarsely Labeled Data [C5] Paper: Improving Span-based Question Answering Systems with Coarsely Labele",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1811.02076_float_3_0",
+          "paper_id": "1811.02076",
+          "section": "Figure 4",
+          "text": "Figure 4: Comparison between different latent variable methods. We report the standard deviation via five different random initialization. Note that PD(err2) is also the best algorithm when the passage is given."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1811.02076_0_2_0",
+          "paper_id": "1811.02076",
+          "section": "Introduction",
+          "text": "We evaluate a multi-task approach and three algorithms that explicitly model the task dependencies. We perform experiments on document-level variants of the SQuAD dataset BIBREF1 . The contributions for our papers are:"
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1811.02076_13_1_0",
+          "paper_id": "1811.02076",
+          "section": "Text-based Question Answering",
+          "text": "Sentence selection or paragraph selection datasets test whether a system can correctly rank texts that are relevant for answering a question higher than texts that do not. Wang2007EMNLP constructed the QASent dataset based on questions from TREC 8-13 QA tracks. WikiQA BIBREF16 associates questions from Bing search query log with all the sentences in the Wikipedia summary paragraph which is then labeled by crowd workers. Most state-of-the-art models for both types of tasks make use of neural network modules to construct and compare representations for a question and the possible answers. We build on a near state-of-the-art baseline model and evaluate on a document-level short question answering task."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1811.02076_13_0_0",
+          "paper_id": "1811.02076",
+          "section": "Text-based Question Answering",
+          "text": "In span-based reading comprehension, a system must be able to extract a plausible text-span answer for a given question from a context document or paragraph BIBREF1 , BIBREF14 , BIBREF15 . Most work has focused on selecting short answers given relevant paragraphs, but datasets and works considering the more realistic task of selection from full documents are starting to appear BIBREF14 ."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1811.02076_float_1_0",
+          "paper_id": "1811.02076",
+          "section": "Figure 2",
+          "text": "Figure 2: Illustration of the multi-task learning algorithm (a) and the posterior distillation latent variable methods (b). See text for more details."
+        }
+      ]
+    },
+    {
+      "question_idx": 2583,
+      "paper_id": "1702.03274",
+      "question": "Do the authors test on datasets other than bAbl?",
+      "answer": "[C1] Paper: Hybrid Code Networks: practical and efficient end-to-end dialog control with supervised and reinforcement learning Section: Hybrid Code Networks: practical and efficient end-to-end dialog control with supervised and reinforcement learning Section: Table 1 Evidence: Table 1: Results on bAbI dialog Task5-OOV and Task6 (Bordes and Weston, 2016).",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1702.03274_3_0_0",
+          "paper_id": "1702.03274",
+          "section": "Supervised learning evaluation I",
+          "text": "In this section we compare HCNs to existing approaches on the public “bAbI dialog” dataset BIBREF0 . This dataset includes two end-to-end dialog learning tasks, in the restaurant domain, called task5 and task6. Task5 consists of synthetic, simulated dialog data, with highly regular user behavior and constrained vocabulary. Dialogs include a database access action which retrieves relevant restaurants from a database, with results included in the dialog transcript. We test on the “OOV” variant of Task5, which includes entity values not observed in the training set. Task6 draws on human-computer dialog data from the second dialog state tracking challenge (DSTC2), where usability subjects (crowd-workers) interacted with several variants of a spoken dialog system BIBREF31 . Since the database from DSTC2 was not provided, database calls have been inferred from the data and inserted into the dialog transcript. Example dialogs are provided in the Appendix Sections \"bAbI Task5 example dialog\" and \"bAbI Task6 example dialog\" ."
+        }
+      ]
+    },
+    {
+      "question_idx": 1116,
+      "paper_id": "1910.07481",
+      "question": "Which datasets were used in the experiment?",
+      "answer": "[C1] Paper: Using Whole Document Context in Neural Machine Translation Section: Experiments :: Training and test sets",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1910.07481_4_0_0",
+          "paper_id": "1910.07481",
+          "section": "Experiments ::: Training and test sets",
+          "text": "Table TABREF4 describes the data used for the English-German language pair. These corpora correspond to the WMT 2019 document-level translation task. Table TABREF5 describes corpora for the English-French language pair, the same data is used for both translation directions."
+        }
+      ]
+    },
+    {
+      "question_idx": 1505,
+      "paper_id": "1904.04019",
+      "question": "What classical machine learning algorithms are used?",
+      "answer": "[C1] Paper: Effectiveness of Data-Driven Induction of Semantic Spaces and Traditional Classifiers for Sarcasm Detection Section: Abstract Evidence: Irony and sarcasm are two complex linguistic phenomena that are widely used in everyday language and especially over the social media, but they represent two serious issues for automated text understanding. Many labelled corpora have been extracted from several sources to accomplish this task, and it seems that sarcasm is conveyed in different ways for different domains. Furthermore, our study makes use of four machine learning",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1904.04019_abstract_0",
+          "paper_id": "1904.04019",
+          "section": "Abstract",
+          "text": "Irony and sarcasm are two complex linguistic phenomena that are widely used in everyday language and especially over the social media, but they represent two serious issues for automated text understanding. Many labelled corpora have been extracted from several sources to accomplish this task, and it seems that sarcasm is conveyed in different ways for different domains. Nonetheless, very little work has been done for comparing different methods among the available corpora. Furthermore, usually, each author collects and uses its own dataset to evaluate his own method. In this paper, we show that sarcasm detection can be tackled by applying classical machine learning algorithms to input texts sub-symbolically represented in a Latent Semantic space. The main consequence is that our studies establish both reference datasets and baselines for the sarcasm detection problem that could serve to the scientific community to test newly proposed methods."
+        }
+      ]
+    },
+    {
+      "question_idx": 354,
+      "paper_id": "1701.00185",
+      "question": "What datasets did they use?",
+      "answer": "[C1] Paper: Self-Taught Convolutional Neural Networks for Short Text Clustering Section: Datasets Evidence: [C2] Paper: Self-Taught Convolutional Neural Networks for Short Text Clustering Section: Datasets Evidence: [C3] Paper: Self-Taught Convolutional Neural Networks for Short Text Clustering Section: Datasets Evidence: [C4] Paper: Self-Taught Convolutional Neural Networks for Short Text Clustering Section: Datasets Evidence: [C5] Paper: Self-Taught Convolution",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1701.00185_9_2_0",
+          "paper_id": "1701.00185",
+          "section": "Datasets",
+          "text": "StackOverflow. We use the challenge data published in Kaggle.com. The raw dataset consists 3,370,528 samples through July 31st, 2012 to August 14, 2012. In our experiments, we randomly select 20,000 question titles from 20 different tags as in Table TABREF25 ."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1701.00185_9_1_0",
+          "paper_id": "1701.00185",
+          "section": "Datasets",
+          "text": "SearchSnippets. This dataset was selected from the results of web search transaction using predefined phrases of 8 different domains by Phan et al. BIBREF41 ."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1701.00185_9_3_0",
+          "paper_id": "1701.00185",
+          "section": "Datasets",
+          "text": "Biomedical. We use the challenge data published in BioASQ's official website. In our experiments, we randomly select 20, 000 paper titles from 20 different MeSH major topics as in Table TABREF25 . As described in Table TABREF24 , the max length of selected paper titles is 53."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1701.00185_9_0_0",
+          "paper_id": "1701.00185",
+          "section": "Datasets",
+          "text": "We test our proposed approach on three public short text datasets. The summary statistics and semantic topics of these datasets are described in Table TABREF24 and Table TABREF25 ."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1701.00185_9_4_0",
+          "paper_id": "1701.00185",
+          "section": "Datasets",
+          "text": "For these datasets, we randomly select 10% of data as the development set. Since SearchSnippets has been pre-processed by Phan et al. BIBREF41 , we do not further process this dataset. In StackOverflow, texts contain lots of computer terminology, and symbols and capital letters are meaningful, thus we do not do any pre-processed procedures. For Biomedical, we remove the symbols and convert letters into lower case."
+        }
+      ]
+    },
+    {
+      "question_idx": 1215,
+      "paper_id": "1906.03538",
+      "question": "Which machine baselines are used?",
+      "answer": "[C1] Paper: Seeing Things from a Different Angle: Discovering Diverse Perspectives about Claims Section: Systems Evidence: [C2] Paper: Seeing Things from a Different Angle: Discovering Diverse Perspectives about Claims Section: Results Evidence: [C3] Paper: Seeing Things from a Different Angle: Discovering Diverse Perspectives about Claims Section: Results Evidence: [C4] Paper: Seeing Things from a Different Angle: Discovering Diverse Perspectives about Claims Section: Results Evidence: [C5] Paper: Seeing",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1906.03538_float_7_0",
+          "paper_id": "1906.03538",
+          "section": "Table 3",
+          "text": "Table 3: Quality of different baselines on different subtasks (Section 5). All the numbers are in percentage. Top machine baselines are in bold."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1906.03538_6_1_0",
+          "paper_id": "1906.03538",
+          "section": "Systems",
+          "text": "(Information Retrieval). This baseline has been successfully used for related tasks like Question Answering BIBREF39 . We create two versions of this baseline: one with the pool of perspectives INLINEFORM0 and one with the pool of evidences INLINEFORM1 . We use this system to retrieve a ranked list of best matching perspective/evidence from the corresponding index."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1906.03538_float_8_0",
+          "paper_id": "1906.03538",
+          "section": "Figure 6",
+          "text": "Figure 6: Candidates retrieved from IR baselines vs Precision, Recall, F1, for T1 and T4 respectively."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1906.03538_8_3_0",
+          "paper_id": "1906.03538",
+          "section": "Results",
+          "text": "We evaluate the systems on the extraction of items from the pool of evidences INLINEFORM0 , given a claim-perspective pair. To measure the performance of the IR system working with the index containing INLINEFORM1 we issue a query containing the concatenation of a perspective-claim pair. Given the sorted results (according to their retrieval confidence score), we select the top candidates using a threshold parameter tuned on the dev set. We also use the IR system's candidates (top-60) for other baselines. This set of candidates yields a INLINEFORM2 85% recall (for the PR-curve, see Figure FIGREF53 in the Appendix). We train BERT system to map each (gold) claim-perspective pair to its corresponding evidence paragraph(s). Since each evidence paragraph could be long (hence hard to feed into BERT), we split each evidence paragraph into sliding windows of 3 sentences. For each claim-perspective pair, we use all 3-sentences windows of gold evidence paragraphs as positive examples, and rest of the IR candidates as negative examples. In the run-time, if a certain percentage (tuned on the dev set) of the sentences from a given evidence paragraph are predicted as positive by BERT, we consider the whole evidence as positive (i.e. it supports a given perspective)."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1906.03538_7_5_0",
+          "paper_id": "1906.03538",
+          "section": "Evaluation metrics.",
+          "text": "The goal is to get estimates of the overall performance of the systems. Instead of creating a complex measure that would take all the aspects into account, we approximate the overall performance by multiplying the disjoint measures in INLINEFORM0 , INLINEFORM1 and INLINEFORM2 . While this gives an estimate on the overall quality, it ignores the pipeline structure of the task (e.g., the propagation of the errors throughout the pipeline). We note that the task of INLINEFORM3 (perspective equivalence) is indirectly being measured within INLINEFORM4 . Furthermore, since we do not report an IR performance on INLINEFORM5 , we use the “always supp” baseline instead to estimate an overall performance for IR."
+        }
+      ]
+    },
+    {
+      "question_idx": 128,
+      "paper_id": "1909.09491",
+      "question": "What experiments with large-scale features are performed?",
+      "answer": "[C1] Paper: A simple discriminative training method for machine translation with large-scale features Section: Evaluation ::: Plackett-Luce Model for SMT Reranking Evidence: We introduce a new method, which regards an N-best list as a permutation and minimizes the Plackett-Luce loss of ground-truth permutations. Experiments with large-scale features demonstrate that, the new method is more robust than MERT; though it is only matchable with MIRAs, it has a comparatively advantage, easier to implement. [C",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1909.09491_6_3_0",
+          "paper_id": "1909.09491",
+          "section": "Evaluation ::: Plackett-Luce Model for SMT Reranking",
+          "text": "This experiment displays, in large-scale features, the Plackett-Luce model correlates with BLEU score very well, and alleviates overfitting in some degree."
+        }
+      ]
+    },
+    {
+      "question_idx": 2271,
+      "paper_id": "1903.09588",
+      "question": "How do they generate the auxiliary sentence?",
+      "answer": "[C1] Paper: Utilizing BERT for Aspect-Based Sentiment Analysis via Constructing Auxiliary Sentence Section: Construction of the auxiliary sentence [C2] Paper: Utilizing BERT for Aspect-Based Sentiment Analysis via Constructing Auxiliary Sentence Section: Construction of the auxiliary sentence [C3] Paper: Utilizing BERT for Aspect-Based Sentiment Analysis via Constructing Auxiliary Sentence Section: Construction of the auxiliary sentence [C4] Paper: Utilizing BERT for Aspect-",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1903.09588_3_2_0",
+          "paper_id": "1903.09588",
+          "section": "Construction of the auxiliary sentence",
+          "text": "The sentence we want to generate from the target-aspect pair is a question, and the format needs to be the same. For example, for the set of a target-aspect pair (LOCATION1, safety), the sentence we generate is “what do you think of the safety of location - 1 ?\""
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1903.09588_3_3_0",
+          "paper_id": "1903.09588",
+          "section": "Construction of the auxiliary sentence",
+          "text": "For the NLI task, the conditions we set when generating sentences are less strict, and the form is much simpler. The sentence created at this time is not a standard sentence, but a simple pseudo-sentence, with (LOCATION1, safety) pair as an example: the auxiliary sentence is: “location - 1 - safety\"."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1903.09588_3_4_0",
+          "paper_id": "1903.09588",
+          "section": "Construction of the auxiliary sentence",
+          "text": "For QA-B, we add the label information and temporarily convert TABSA into a binary classification problem ( INLINEFORM0 ) to obtain the probability distribution. At this time, each target-aspect pair will generate three sequences such as “the polarity of the aspect safety of location - 1 is positive\", “the polarity of the aspect safety of location - 1 is negative\", “the polarity of the aspect safety of location - 1 is none\". We use the probability value of INLINEFORM1 as the matching score. For a target-aspect pair which generates three sequences ( INLINEFORM2 ), we take the class of the sequence with the highest matching score for the predicted category."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1903.09588_3_6_0",
+          "paper_id": "1903.09588",
+          "section": "Construction of the auxiliary sentence",
+          "text": "After we construct the auxiliary sentence, we can transform the TABSA task from a single sentence classification task to a sentence pair classification task. As shown in Table TABREF19 , this is a necessary operation that can significantly improve the experimental results of the TABSA task."
+        }
+      ]
+    },
+    {
+      "question_idx": 1074,
+      "paper_id": "1804.03396",
+      "question": "What QA models were used?",
+      "answer": "[C1] Paper: QA4IE: A Question Answering based Framework for Information Extraction Section: Results in QA Settings Evidence: [C2] Paper: QA4IE: A Question Answering based Framework for Information Extraction Section: Question Answering Model Evidence: [C3] Paper: QA4IE: A Question Answering based Framework for Information Extraction Section: Question Answering Model Evidence: [C4] Paper: QA4IE: A Question Answering based Framework for Information Extraction Section: Question Answering Model",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1804.03396_7_1_0",
+          "paper_id": "1804.03396",
+          "section": "Results in QA Settings",
+          "text": "Table 3 presents the results of our QA model on SQuAD dataset. Our model outperforms the previous sequence model but is not competitive with span models because it is designed to produce sequence answers in IE settings while baseline span models are designed to produce span answers for SQuAD dataset."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1804.03396_5_4_0",
+          "paper_id": "1804.03396",
+          "section": "Question Answering Model",
+          "text": "Next, $u_t$ and $v_t$ are fed into a Bi-Directional Long Short-Term Memory Network (BiLSTM) BIBREF44 respectively in order to model the temporal interactions between sequence words:"
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1804.03396_5_7_0",
+          "paper_id": "1804.03396",
+          "section": "Question Answering Model",
+          "text": "After modeling interactions between the input text and queries, we need to enhance the interactions within the input text words themselves especially for the longer text in IE settings. Therefore, we introduce Self-Matching Layer BIBREF29 in our model as"
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1804.03396_float_3_0",
+          "paper_id": "1804.03396",
+          "section": "Figure 2",
+          "text": "Fig. 2. An overview of our QA model."
+        }
+      ]
+    },
+    {
+      "question_idx": 96,
+      "paper_id": "1809.08731",
+      "question": "Is ROUGE their only baseline?",
+      "answer": "[C1] Paper: Sentence-Level Fluency Evaluation: References Help, But Can Be Spared! [C2] Paper: Sentence-Level Fluency Evaluation: References Help, But Can Be Spared! [C3] Paper: Sentence-Level Fluency Evaluation: References Help, But Can Be Spared! [C4] Paper: Sentence-Level Fluency Evaluation: References Help, But Can Be Spared! [C5] Paper: Sentence-Level Fluency Evaluation: References Help, But Can Be Spared! [C6",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1809.08731_9_0_0",
+          "paper_id": "1809.08731",
+          "section": "Baseline Metrics",
+          "text": "Our first baseline is ROUGE-L BIBREF1 , since it is the most commonly used metric for compression tasks. ROUGE-L measures the similarity of two sentences based on their longest common subsequence. Generated and reference compressions are tokenized and lowercased. For multiple references, we only make use of the one with the highest score for each example."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1809.08731_abstract_0",
+          "paper_id": "1809.08731",
+          "section": "Abstract",
+          "text": "Motivated by recent findings on the probabilistic modeling of acceptability judgments, we propose syntactic log-odds ratio (SLOR), a normalized language model score, as a metric for referenceless fluency evaluation of natural language generation output at the sentence level. We further introduce WPSLOR, a novel WordPiece-based version, which harnesses a more compact language model. Even though word-overlap metrics like ROUGE are computed with the help of hand-written references, our referenceless methods obtain a significantly higher correlation with human fluency scores on a benchmark dataset of compressed sentences. Finally, we present ROUGE-LM, a reference-based metric which is a natural extension of WPSLOR to the case of available references. We show that ROUGE-LM yields a significantly higher correlation with human judgments than all baseline metrics, including WPSLOR on its own."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1809.08731_11_5_0",
+          "paper_id": "1809.08731",
+          "section": "Results and Discussion",
+          "text": "Next, we consider the setting where only references and no annotated examples are available. In contrast to SVR (line 1), ROUGE-LM (line 2) has only the same requirements as conventional word-overlap metrics (besides a large corpus for training the LM, which is easy to obtain for most languages). Thus, it can be used in the same settings as other word-overlap metrics. Since ROUGE-LM—an uninformed combination—performs significantly better than both ROUGE-L-mult and WPSLOR on their own, it should be the metric of choice for evaluating fluency with given references."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1809.08731_14_0_0",
+          "paper_id": "1809.08731",
+          "section": "Incorporation of Given References",
+          "text": "ROUGE was shown to correlate well with ratings of a generated text's content or meaning at the sentence level BIBREF2 . We further expect content and fluency ratings to be correlated. In fact, sometimes it is difficult to distinguish which one is problematic: to illustrate this, we show some extreme examples—compressions which got the highest fluency rating and the lowest possible content rating by at least one rater, but the lowest fluency score and the highest content score by another—in Table 6 . We, thus, hypothesize that ROUGE should contain information about fluency which is complementary to SLOR, and want to make use of references for fluency evaluation, if available. In this section, we experiment with two reference-based metrics – one trainable one, and one that can be used without fluency annotations, i.e., in the same settings as pure word-overlap metrics."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1809.08731_float_6_0",
+          "paper_id": "1809.08731",
+          "section": "Table 7",
+          "text": "Table 7: Combinations; all differences except for 3 and 4 are statistically significant; refs=number of references used to compute the metric; ROUGE=ROUGE-L-mult; best results in bold."
+        }
+      ]
+    },
+    {
+      "question_idx": 1720,
+      "paper_id": "1909.08041",
+      "question": "What baseline approaches do they compare against?",
+      "answer": "SCIENTIFIC EVIDENCE: [C1] Paper: Revealing the Importance of Semantic Retrieval for Machine Reading at Scale Section: Method Evidence: [C2] Paper: Revealing the Importance of Semantic Retrieval for Machine Reading at Scale Section: Results on Benchmarks Evidence: [C3] Paper: Revealing the Importance of Semantic Retrieval for Machine Reading at Scale Section: Method Evidence: [C4] Paper: Revealing the Importance of",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1909.08041_2_5_0",
+          "paper_id": "1909.08041",
+          "section": "Method",
+          "text": "(3) Sentence-Level Neural Retrieval: Next, we select the evidence at the sentence-level by decomposing all the paragraphs in $mathbf P_N$ into sentences. Similarly, each sentence is compared with the query using a neural model (see details in Sec SECREF4) and obtain a set of sentences $mathbf S subset mathbf P_N$ for the downstream task by choosing top $k_s$ sentences with output scores higher than some threshold $h_s$ (S-Level grey box in Fig. FIGREF2). During evaluation, $mathbf S$ is often evaluated against some ground truth sentence set denoted as $mathbf E$."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1909.08041_7_3_0",
+          "paper_id": "1909.08041",
+          "section": "Results on Benchmarks",
+          "text": "Previous systems BIBREF24, BIBREF4 on HotpotQA treat supporting fact retrieval (sentence-level retrieval) just as an auxiliary task for providing extra model explainability. In nie2019combining, although they used a similar three-stage system for FEVER, they only applied one neural retrieval module at sentence-level which potentially weaken its retrieval ability. Both of these previous best systems are different from our fully hierarchical pipeline approach. These observations lead to the assumption that the performance gain comes mainly from the hierarchical retrieval and its positive effects on downstream. Therefore, to validate the system design decisions in Sec SECREF3 and reveal the importance of semantic retrieval towards downstream, we conducted a series of ablation and analysis experiments on all the modules. We started by examining the necessity of both paragraph and sentence retrieval and give insights on why both of them matters."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1909.08041_13_2_0",
+          "paper_id": "1909.08041",
+          "section": "Analysis and Ablations ::: Sub-Module Change Analysis ::: Effects of Sentence-level Retrieval",
+          "text": "Fact Verification: Fig. FIGREF19 shows the trends for Label Accuracy, FEVER Score, and Evidence F1 by modifying upstream sentence-level threshold $h_s$. We observed that the general trend is similar to that of QA task where both the label accuracy and FEVER score peak at $h_s=0.2$ whereas the retrieval F1 peaks at $h_s=0.5$. Note that, although the downstream verification could take advantage of a higher recall, the module is more sensitive to sentence-level retrieval comparing to the QA module in HotpotQA. More detailed results are in the Appendix."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1909.08041_2_4_0",
+          "paper_id": "1909.08041",
+          "section": "Method",
+          "text": "(2) Paragraph-Level Neural Retrieval: After obtaining the initial set, we compare each paragraph in $mathbf P_I$ with the input query $q$ using a neural model (which will be explained later in Sec SECREF4). The outputs of the neural model are treated as the relatedness score between the input query and the paragraphs. The scores will be used to sort all the upstream paragraphs. Then, $mathbf P_I$ will be narrowed to a new set $mathbf P_N$ ($mathbf P_N subset mathbf P_I$) by selecting top $k_p$ paragraphs having relatedness score higher than some threshold value $h_p$ (going out from the P-Level grey box in Fig. FIGREF2). $k_p$ and $h_p$ would be chosen by keeping a good balance between the recall and precision of the paragraph retrieval."
+        }
+      ]
+    },
+    {
+      "question_idx": 1310,
+      "paper_id": "1902.10525",
+      "question": "What datasets did they use?",
+      "answer": "[C1] Paper: Fast Multi-language LSTM-based Online Handwriting Recognition Section: IBM-UB-1 [C2] Paper: Fast Multi-language LSTM-based Online Handwriting Recognition Section: IAM-OnDB [C3] Paper: Fast Multi-language LSTM-based Online Handwriting Recognition Section: Additional public datasets [C4] Paper: Fast Multi-language LSTM-based Online Handwriting Recognition Section: Additional public datasets [C5] Paper: Fast Multi-language LSTM-based Online Handwriting Recognition Section: Additional public datasets [C",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1902.10525_12_0_0",
+          "paper_id": "1902.10525",
+          "section": "IBM-UB-1",
+          "text": "Another publicly-accessible English-language dataset is the IBM-UB-1 dataset BIBREF25 . From the available datasets therein, we use the English query dataset, which consists of 63 268 handwritten English words. As this dataset has not been used often in the academic literature, we propose an evaluation protocol. We split this dataset into 4 parts with non-overlapping writer IDs: 47 108 items for training, 4 690 for decoder weight tuning, 6 134 for validation and 5 336 for testing."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1902.10525_11_0_0",
+          "paper_id": "1902.10525",
+          "section": "IAM-OnDB",
+          "text": "The IAM-OnDB dataset BIBREF42 is probably the most used evaluation dataset for online handwriting recognition. It consists of 298 523 characters in 86 272 word instances from a dictionary of 11 059 words written by 221 writers. We use the standard IAM-OnDB dataset separation: one training set, two validations sets and a test set containing 5 363, 1 438, 1 518 and 3 859 written lines, respectively. We tune the decoder weights using the validation set with 1 438 items and report error rates on the test set."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1902.10525_14_3_0",
+          "paper_id": "1902.10525",
+          "section": "Tuning neural network parameters on our internal data",
+          "text": "In all our experiments using our production datasets, the Bézier curve inputs outperformed the raw inputs both in terms of accuracy and recognition latency, and are thus used throughout in our production models. We hypothesize that this is due to the implicit normalization of sampling rates and thus line smoothness of the input data. The input data of our production datasets come from a wide variety of data sources including data collection and crowd sourcing from many different types of devices, unlike academic datasets such as IBM-UB-1 or IAM-OnDB which were collected under standardized conditions."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1902.10525_13_6_0",
+          "paper_id": "1902.10525",
+          "section": "Additional public datasets",
+          "text": "In contrast to us, the other teams used the training and validation sets to tune their systems:"
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1902.10525_16_6_0",
+          "paper_id": "1902.10525",
+          "section": "Differences Between IAM-OnDB, IBM-UB-1 and our internal datasets",
+          "text": "Systems trained on IBM-UB-1 or IAM-OnDB alone perform significantly worse on our internal datasets, as our data distribution covers a wide range of use-cases not necessarily relevant to, or present, in the two academic datasets: sloppy handwriting, overlapping characters for handling writing on small input surfaces, non-uniform sampling rates, and partially rotated inputs."
+        }
+      ]
+    },
+    {
+      "question_idx": 1463,
+      "paper_id": "1911.03562",
+      "question": "Are the academically younger authors cited less than older?",
+      "answer": "[C2] Paper: The State of NLP Literature: A Diachronic Analysis of the ACL Anthology Section: Correlation of Age and Gender with Citations ::: Correlation of Academic Age with Citations Evidence: [C3] Paper: The State of NLP Literature: A Diachronic Analysis of the ACL Anthology Section: Correlation of Age and Gender with Citations Evidence: [C4] Paper: The State of NLP Literature: A Diachronic Analysis of the ACL Anthology Section: Correlation of Age",
+      "cited_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C2",
+          "chunk_id": "1911.03562_13_9_0",
+          "paper_id": "1911.03562",
+          "section": "Correlation of Age and Gender with Citations ::: Correlation of Academic Age with Citations",
+          "text": "A. Yes, on average, female first author papers have received markedly fewer citations than male first author papers (36.4 compared to 52.4). The difference in median is smaller (11 compared to 13). See Figure FIGREF60."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1911.03562_13_16_0",
+          "paper_id": "1911.03562",
+          "section": "Correlation of Age and Gender with Citations ::: Correlation of Academic Age with Citations",
+          "text": "Q. How have citations varied by gender and academic age? Are women less cited because of a greater proportion of new-to-NLP female first authors than new-to-NLP male first authors?"
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1911.03562_13_18_0",
+          "paper_id": "1911.03562",
+          "section": "Correlation of Age and Gender with Citations ::: Correlation of Academic Age with Citations",
+          "text": "Discussion: The graphs show that female first authors consistently receive fewer citations than male authors for the first fifteen years. The trend is inverted with a small citation gap in the 15th to 34th years period."
+        }
+      ]
+    },
+    {
+      "question_idx": 1388,
+      "paper_id": "2002.00317",
+      "question": "Which baselines are explored?",
+      "answer": "[C1] Paper: Citation Text Generation Section: Evaluation",
+      "cited_ids": [
+        "C1"
+      ],
+      "valid_ids": [
+        "C1"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "2002.00317_7_0_0",
+          "paper_id": "2002.00317",
+          "section": "Evaluation",
+          "text": "We compare the different baseline systems using BLEU BIBREF12, ROUGE (specifically ROUGE 1, 2, and L; BIBREF13), and the recently introduced BertScore BIBREF14, a similarity metric based on BERT embeddings which has been shown to correlate well with human judgements on other tasks. To adapt the BertScore metric to the scientific text domain, we use SciBERT embeddings."
+        }
+      ]
+    },
+    {
+      "question_idx": 1928,
+      "paper_id": "1901.09755",
+      "question": "Which datasets are used?",
+      "answer": "[C1] Paper: Language Independent Sequence Labelling for Opinion Target Extraction Section: ABSA Datasets [C2] Paper: Language Independent Sequence Labelling for Opinion Target Extraction Section: English [C3] Paper: Language Independent Sequence Labelling for Opinion Target Extraction Section: Background [C4] Paper: Language Independent Sequence Labelling for Opinion Target Extraction Section: Background [C5] Paper: Language Independent Sequence Labelling for Opinion Target Extraction Section: Concluding Remarks [C6]",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1901.09755_5_2_0",
+          "paper_id": "1901.09755",
+          "section": "Unlabelled Corpora",
+          "text": "The number of words used for each dataset, language and cluster type are described in Table TABREF9 . For example, the first row reads “Yelp Academic Dataset containing 225M words was used; after pre-processing, 156M words were taken to induce Brown clusters, whereas Clark and Word2vec clusters were trained on the whole corpus”. As explained in BIBREF7 , we pre-process the corpus before training Brown clusters, resulting in a smaller dataset than the original. Additionally, due to efficiency reasons, when the corpus is too large we use the pre-processed version to induce the Clark clusters."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1901.09755_4_0_0",
+          "paper_id": "1901.09755",
+          "section": "ABSA Datasets",
+          "text": "Table TABREF7 shows the ABSA datasets from the restaurants domain for English, Spanish, French, Dutch, Russian and Turkish. From left to right each row displays the number of tokens, number of targets and the number of multiword targets for each training and test set. For English, it should be noted that the size of the 2015 set is less than half with respect to the 2014 dataset in terms of tokens, and only one third in number of targets. The French, Spanish and Dutch datasets are quite similar in terms of tokens although the number of targets in the Dutch dataset is comparatively smaller, possibly due to the tendency to construct compound terms in that language. The Russian dataset is the largest whereas the Turkish set is by far the smallest one."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1901.09755_8_5_0",
+          "paper_id": "1901.09755",
+          "section": "English",
+          "text": "There seems to be also a correlation between the size of the datasets and performance, given that the results on the 2014 data are much higher than those obtained using the 2015 and 2016 datasets. This might be due to the fact that the 2014 training set is substantially larger, as detailed in Table TABREF7 . In fact, the smaller datasets seem to affect more the deep learning approaches (LSTM, WDEmb, RNCRF) where only the MIN and CMLA models obtain similar results to ours, albeit using manually added language-specific annotations."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1901.09755_1_2_0",
+          "paper_id": "1901.09755",
+          "section": "Background",
+          "text": "Quite frequently these works used a third party dataset, or a subset of the original one, or created their own annotated data for their experiments. The result was that it was difficult to draw precise conclusions about the advantages or disadvantages of the proposed methods. In this context, the Aspect Based Sentiment Analysis (ABSA) tasks at SemEval BIBREF4 , BIBREF5 , BIBREF6 provided standard training and evaluation data thereby helping to establish a clear benchmark for the OTE task."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1901.09755_5_1_0",
+          "paper_id": "1901.09755",
+          "section": "Unlabelled Corpora",
+          "text": "In order to induce clusters from the restaurant domain we used the Yelp Academic Dataset, from which three versions were created. First, the full dataset, containing 225M tokens. Second, a subset consisting of filtering out those categories that do not correspond directly to food related reviews BIBREF29 . Thus, out of the 720 categories contained in the Yelp Academic Dataset, we kept the reviews from 173 of them. This Yelp food dataset contained 117M tokens in 997,721 reviews. Finally, we removed two more categories (Hotels and Hotels & Travel) from the Yelp food dataset to create the Yelp food-hotels subset containing around 102M tokens. For the rest of the languages we used their corresponding Wikipedia dumps. The pre-processing and tokenization is performed with the IXA pipes tools BIBREF30 ."
+        },
+        {
+          "citation_id": "C6",
+          "chunk_id": "1901.09755_12_0_0",
+          "paper_id": "1901.09755",
+          "section": "Concluding Remarks",
+          "text": "In this research note we provide additional empirical experimentation to BIBREF7 , reporting best results for Opinion Target Extraction for 6 languages and 7 datasets using the same set of simple, shallow and language independent features. Furthermore, the results provide some interesting insights with respect to the use of clusters to inject external knowledge via semi-supervised features."
+        }
+      ]
+    },
+    {
+      "question_idx": 318,
+      "paper_id": "1903.03467",
+      "question": "What are the components of the black-box context injection system?",
+      "answer": "[C1] Paper: Filling Gender&Number Gaps in Neural Machine Translation with Black-box Context Injection [C2] Paper: Filling Gender&Number Gaps in Neural Machine Translation with Black-box Context Injection [C3] Paper: Filling Gender&Number Gaps in Neural Machine Translation with Black-box Context Injection [C4] Paper: Filling Gender&Number Gaps in Neural Machine Translation with Black-box Context Injection [C5] Paper: Filling",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1903.03467_2_0_0",
+          "paper_id": "1903.03467",
+          "section": "Black-Box Knowledge Injection",
+          "text": "Our goal is to supply an NMT system with knowledge regarding the speaker and interlocutor of first-person sentences, in order to produce the desired target-side morphology when the information is not available in the source sentence. The approach we take in the current work is that of black-box injection, in which we attempt to inject knowledge to the input in order to influence the output of a trained NMT system, without having access to its internals or its training procedure as proposed by vanmassenhove-hardmeier-way:2018:EMNLP."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1903.03467_0_2_0",
+          "paper_id": "1903.03467",
+          "section": "Introduction",
+          "text": "We present a simple black-box method to influence the interpretation chosen by an NMT system in these ambiguous cases. More concretely, we construct pre-defined textual hints about the gender and number of the speaker and the audience (the interlocutors), which we concatenate to a given input sentence that we would like to translate accordingly. We then show that a black-box NMT system makes the desired morphological decisions according to the given hint, even when no other evidence is available on the source side. While adding those hints results in additional text on the target side, we show that it is simple to remove, leaving only the desired translation."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1903.03467_2_1_0",
+          "paper_id": "1903.03467",
+          "section": "Black-Box Knowledge Injection",
+          "text": "We are motivated by recent work by BIBREF4 who showed that NMT systems learn to track coreference chains when presented with sufficient discourse context. We conjecture that there are enough sentence-internal pronominal coreference chains appearing in the training data of large-scale NMT systems, such that state-of-the-art NMT systems can and do track sentence-internal coreference. We devise a wrapper method to make use of this coreference tracking ability by introducing artificial antecedents that unambiguously convey the desired gender and number properties of the speaker and audience."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1903.03467_9_0_0",
+          "paper_id": "1903.03467",
+          "section": "Conclusions",
+          "text": "We highlight the problem of translating between languages with different morphological systems, in which the target translation must contain gender and number information that is not available in the source. We propose a method for injecting such information into a pre-trained NMT model in a black-box setting. We demonstrate the effectiveness of this method by showing an improvement of 2.3 BLEU in an English-to-Hebrew translation setting where the speaker and audience gender can be inferred. We also perform a fine-grained syntactic analysis that shows how our method enables to control the morphological realization of first and second-person pronouns, together with verbs and adjectives related to them. In future work we would like to explore automatic generation of the injected context, or the use of cross-sentence context to infer the injected information."
+        },
+        {
+          "citation_id": "C5",
+          "chunk_id": "1903.03467_0_3_0",
+          "paper_id": "1903.03467",
+          "section": "Introduction",
+          "text": "Our method is appealing as it only requires simple pre-and-post processing of the inputs and outputs, without considering the system internals, or requiring specific annotated data and training procedure as in previous work BIBREF1 . We show that in spite of its simplicity, it is effective in resolving many of the ambiguities and improves the translation quality in up to 2.3 BLEU when given the correct hints, which may be inferred from text metadata or other sources. Finally, we perform a fine-grained syntactic analysis of the translations generated using our method which shows its effectiveness."
+        }
+      ]
+    },
+    {
+      "question_idx": 804,
+      "paper_id": "1908.06809",
+      "question": "What are three new proposed architectures?",
+      "answer": "[C3] Paper: Style Transfer for Texts: to Err is Human, but Error Margins Matter Section: Abstract Evidence: [C1] Paper: Style Transfer for Texts: to Err is Human, but Error Margins Matter Section: Abstract Evidence: [C2] Paper: Style Transfer for Texts: to Err is Human, but Error Margins Matter Section: Abstract Evidence: [C3] Paper: Style Transfer for Texts: to Err is Human, but Error Margins Matter Section: Abstract Evidence: [C4] Paper: Style Transfer",
+      "cited_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "valid_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "invalid_ids": [],
+      "cited_sources": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "1908.06809_5_8_0",
+          "paper_id": "1908.06809",
+          "section": "Experiments ::: Delete, duplicate and conquer",
+          "text": "On Figure FIGREF25 one can see how new proposed architectures compare with another state of the art approaches in terms of BLEU between output and human-written reformulations."
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "1908.06809_abstract_0",
+          "paper_id": "1908.06809",
+          "section": "Abstract",
+          "text": "This paper shows that standard assessment methodology for style transfer has several significant problems. First, the standard metrics for style accuracy and semantics preservation vary significantly on different re-runs. Therefore one has to report error margins for the obtained results. Second, starting with certain values of bilingual evaluation understudy (BLEU) between input and output and accuracy of the sentiment transfer the optimization of these two standard metrics diverge from the intuitive goal of the style transfer task. Finally, due to the nature of the task itself, there is a specific dependence between these two metrics that could be easily manipulated. Under these circumstances, we suggest taking BLEU between input and human-written reformulations into consideration for benchmarks. We also propose three new architectures that outperform state of the art in terms of this metric."
+        },
+        {
+          "citation_id": "C3",
+          "chunk_id": "1908.06809_float_6_0",
+          "paper_id": "1908.06809",
+          "section": "Figure 7",
+          "text": "Figure 7: Overview of the self-reported results for sentiment transfer on Yelp! reviews alongside with the results for the baseline model (Hu et al., 2017a), architecture with additional discriminator, shifted autoencoder (SAE) with additional cosine losses, and a combination of these two architectures averaged after five re-trains alongside with architectures proposed by (Tian et al., 2018) after five consecutive re-trains. Results of (Romanov et al., 2018) are not displayed due to the absence of self-reported BLEU scores."
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "1908.06809_0_2_0",
+          "paper_id": "1908.06809",
+          "section": "Introduction",
+          "text": "Contribution of this paper is three-fold: 1) we show that different style transfer architectures have varying results on test and that reporting error margins for various training re-runs of the same model is especially important for adequate assessment of the models accuracy, see Figure FIGREF1; 2) we show that BLEU BIBREF14 between input and output and accuracy of style transfer measured in terms of the accuracy of a pre-trained external style classifier can be manipulated and naturally diverge from the intuitive goal of the style transfer task starting from a certain threshold; 3) new architectures that perform style transfer using improved latent representations are shown to outperform state of the art in terms of BLEU between output and human-written reformulations."
+        }
+      ]
+    }
+  ]
+}

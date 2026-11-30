@@ -1,0 +1,527 @@
+{
+  "project": "ResearchGPT",
+  "timestamp": "2026-11-05T13:31:24.738020+00:00",
+  "dataset": {
+    "papers": 888,
+    "corpus_chunks": 54388,
+    "evaluation_questions": 2593,
+    "evidence_bearing_questions": 2240
+  },
+  "output_directory": "/kaggle/working/scientific_qa_rag_full_train",
+  "total_tests": 102,
+  "passed": 95,
+  "failed": 7,
+  "overall_status": "FAILED",
+  "tests": [
+    {
+      "test": "CONFIG available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Full-training output directory",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train"
+    },
+    {
+      "test": "Configured full evaluation question count",
+      "status": "PASS",
+      "detail": "2593"
+    },
+    {
+      "test": "Full-training corpus paper count",
+      "status": "PASS",
+      "detail": "888"
+    },
+    {
+      "test": "QASPER dataset available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "QASPER contains all 888 papers",
+      "status": "PASS",
+      "detail": "888 papers"
+    },
+    {
+      "test": "Dataset contains 'id' field",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Dataset contains 'title' field",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Dataset contains 'abstract' field",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Dataset contains 'full_text' field",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Dataset contains 'qas' field",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All paper IDs are unique",
+      "status": "PASS",
+      "detail": "888 unique IDs"
+    },
+    {
+      "test": "All papers have IDs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Sample paper has a title",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Sample paper has full_text field",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Corpus chunks available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Full corpus contains 54,388 chunks",
+      "status": "PASS",
+      "detail": "54388 chunks"
+    },
+    {
+      "test": "All chunk IDs are unique",
+      "status": "PASS",
+      "detail": "54388 unique IDs"
+    },
+    {
+      "test": "All chunks have paper IDs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All chunks have text",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All chunks have integer positions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All chunk IDs contain their paper IDs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All 888 papers represented in corpus",
+      "status": "PASS",
+      "detail": "888 represented papers"
+    },
+    {
+      "test": "Paper-to-chunk mapping available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Paper-to-chunk mapping covers 888 papers",
+      "status": "PASS",
+      "detail": "888 papers"
+    },
+    {
+      "test": "Paper mapping indices are valid",
+      "status": "PASS",
+      "detail": "54388 mapped chunk indices"
+    },
+    {
+      "test": "Paper mapping covers corpus chunks",
+      "status": "PASS",
+      "detail": "54388 mapped / 54388 total"
+    },
+    {
+      "test": "Evaluation questions available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All 2,593 evaluation questions available",
+      "status": "PASS",
+      "detail": "2593 questions"
+    },
+    {
+      "test": "Expected 2,240 evidence-bearing questions",
+      "status": "PASS",
+      "detail": "2240 questions"
+    },
+    {
+      "test": "All questions have paper IDs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All questions have question text",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All questions have question IDs",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "test": "Gold evidence indices are sets",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Gold evidence indices within corpus bounds",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM25 rankings available",
+      "status": "PASS",
+      "detail": "bm25_results"
+    },
+    {
+      "test": "BM25 indexes available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM25 rankings cover all 2,593 questions",
+      "status": "PASS",
+      "detail": "2593 question rankings"
+    },
+    {
+      "test": "BM25 sample rankings are non-empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM25 results contain chunk_idx",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM25 results contain scores",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM25 results contain ranks",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM25 ranks are sequential",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BM25 has 888 paper-specific indexes",
+      "status": "PASS",
+      "detail": "888 indexes"
+    },
+    {
+      "test": "BM25 indexes use expected structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "MiniLM embeddings available",
+      "status": "PASS",
+      "detail": "dense_embeddings"
+    },
+    {
+      "test": "MiniLM embeddings have expected shape",
+      "status": "PASS",
+      "detail": "shape=(54388, 384)"
+    },
+    {
+      "test": "MiniLM embeddings are finite",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "MiniLM embeddings are float32",
+      "status": "PASS",
+      "detail": "float32"
+    },
+    {
+      "test": "MiniLM rankings available",
+      "status": "PASS",
+      "detail": "dense_results"
+    },
+    {
+      "test": "MiniLM rankings cover all questions",
+      "status": "PASS",
+      "detail": "2593 rankings"
+    },
+    {
+      "test": "MPNet embeddings available",
+      "status": "FAIL",
+      "detail": "None"
+    },
+    {
+      "test": "MPNet rankings available",
+      "status": "FAIL",
+      "detail": "None"
+    },
+    {
+      "test": "MiniLM RRF available",
+      "status": "FAIL",
+      "detail": "rrf_bm25_minilm_rankings not found"
+    },
+    {
+      "test": "MPNet RRF available",
+      "status": "FAIL",
+      "detail": "rrf_bm25_mpnet_rankings not found"
+    },
+    {
+      "test": "MiniLM Cross-Encoder available",
+      "status": "FAIL",
+      "detail": "reranked_bm25_minilm_rankings not found"
+    },
+    {
+      "test": "MPNet Cross-Encoder available",
+      "status": "FAIL",
+      "detail": "reranked_bm25_mpnet_rankings not found"
+    },
+    {
+      "test": "Recall@5 implementation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Precision@5 implementation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "MRR@5 implementation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "nDCG@5 implementation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Empty evidence handling",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Empty retrieval handling",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Retrieval comparison table available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Comparison table has required metrics",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Seven retrieval methods compared",
+      "status": "PASS",
+      "detail": "7 methods"
+    },
+    {
+      "test": "Comparison table sorted by nDCG@5",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All comparison methods evaluated on 2,593 questions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Generation output file exists",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train/grounded_qa_minilm_hybrid_1000.json"
+    },
+    {
+      "test": "Generation output contains all 2,593 records",
+      "status": "PASS",
+      "detail": "2593 records"
+    },
+    {
+      "test": "Generation question indices cover full dataset",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Generation records have a status",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Generated answers are non-empty",
+      "status": "PASS",
+      "detail": "2322 generated answers"
+    },
+    {
+      "test": "Generated records contain selected sources",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "No unexpected generation statuses",
+      "status": "PASS",
+      "detail": "0 unexpected records"
+    },
+    {
+      "test": "Generation paper IDs match evaluation questions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Full NLI output file exists",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train/grounded_qa_minilm_hybrid_1000_nli_full.json"
+    },
+    {
+      "test": "full_nli_results available",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI results are non-empty",
+      "status": "PASS",
+      "detail": "2322 eligible answers"
+    },
+    {
+      "test": "NLI question indices are unique",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI covers every eligible generation record",
+      "status": "PASS",
+      "detail": "2322 NLI results / 2322 eligible answers"
+    },
+    {
+      "test": "NLI claims have valid statuses",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Saved NLI results have a recognized structure",
+      "status": "PASS",
+      "detail": "2322 saved records"
+    },
+    {
+      "test": "Saved NLI record count matches in-memory results",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI final verification report exists",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train/nli_final_verification_report.json"
+    },
+    {
+      "test": "NLI report has summary",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI report contains claim totals",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI report claim accounting is consistent",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI report records expected model",
+      "status": "PASS",
+      "detail": "cross-encoder/nli-deberta-v3-base"
+    },
+    {
+      "test": "NLI report records support threshold",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI report question count matches actual results",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Report artifact exists: nli_claim_level_verification.csv",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train/nli_claim_level_verification.csv"
+    },
+    {
+      "test": "Report artifact exists: nli_question_level_verification.csv",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train/nli_question_level_verification.csv"
+    },
+    {
+      "test": "Report artifact exists: nli_evidence_score_details.csv",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train/nli_evidence_score_details.csv"
+    },
+    {
+      "test": "Report artifact exists: nli_score_distribution.csv",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train/nli_score_distribution.csv"
+    },
+    {
+      "test": "Report artifact exists: nli_final_verification_report.json",
+      "status": "PASS",
+      "detail": "/kaggle/working/scientific_qa_rag_full_train/nli_final_verification_report.json"
+    },
+    {
+      "test": "NLI question report is non-empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI question report has unique question indices",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "NLI question report count matches full NLI results",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Pickle serialization",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "JSON serialization",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Random sampling reproducibility",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

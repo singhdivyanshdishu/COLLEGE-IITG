@@ -1,0 +1,141 @@
+{
+  "project": "ResearchGPT",
+  "report_type": "Full QASPER Hybrid Context Selection Evaluation",
+  "evaluation_question_count": 2593,
+  "expected_question_count": 2593,
+  "hybrid": {
+    "experiment": "MiniLM RAG with Hybrid Context Selection",
+    "retrieval_pipeline": "BM25 + MiniLM + RRF + Cross-Encoder",
+    "generation_model": "google/flan-t5-base",
+    "generation": {
+      "total_questions": 2593,
+      "generated_answers": 2322,
+      "dataset_unanswerable": 271,
+      "model_abstentions": 0,
+      "no_usable_evidence": 0,
+      "generation_rate": 0.8954878519089857,
+      "generation_runtime_seconds": 1214.222,
+      "average_seconds_per_question": 0.4682691862707289
+    },
+    "answer_quality": {
+      "questions_evaluated": 2322,
+      "questions_with_reference_answers": 2322,
+      "exact_match": 0.0827,
+      "token_f1": 0.1975,
+      "reference_protocol": "Maximum EM and maximum token F1 across all available QASPER references, calculated separately."
+    },
+    "citation_quality": {
+      "questions_with_citations": 59,
+      "citation_presence_rate": 0.0228,
+      "answers_with_all_citation_ids_resolved": 59,
+      "citation_reference_validity": 1.0,
+      "citation_invalid_rate": 0.0,
+      "valid_citation_ids": 173,
+      "invalid_citation_ids": 0,
+      "citation_id_level_validity": 1.0,
+      "semantic_support_automatically_verified": false
+    },
+    "abstention": {
+      "dataset_unanswerable_questions": 271,
+      "correct_dataset_abstentions": 271,
+      "dataset_abstention_recall": 1.0,
+      "answerable_questions": 2322,
+      "answerable_questions_abstained": 0,
+      "answerable_abstention_rate": 0.0
+    },
+    "evidence_coverage": {
+      "questions_with_gold_evidence": 2240,
+      "questions_with_gold_evidence_in_context": 1510,
+      "selected_context_evidence_hit_rate": 0.6741,
+      "mean_selected_context_gold_evidence_recall": 0.5638
+    },
+    "context_statistics": {
+      "mean_selected_sources": 5.455,
+      "mean_context_tokens": 921.37
+    },
+    "context_selection_configuration": {
+      "refinement_candidate_k": 20,
+      "maximum_selected_sources": 6,
+      "context_budget": 1000,
+      "mmr_lambda": 0.75
+    }
+  },
+  "historical_baseline_reference": {
+    "experiment": "Original MiniLM RAG Baseline",
+    "retrieval_pipeline": "BM25 + MiniLM + RRF + Cross-Encoder",
+    "generation_model": "google/flan-t5-base",
+    "generation": {
+      "total_questions": 400,
+      "generated_answers": 351,
+      "dataset_unanswerable": 49,
+      "model_abstentions": 0,
+      "no_usable_evidence": 0,
+      "generation_rate": 0.8775,
+      "generation_runtime_seconds": 112.324,
+      "average_seconds_per_question": 0.28081
+    },
+    "answer_quality": {
+      "questions_evaluated": 351,
+      "questions_with_reference_answers": 351,
+      "exact_match": 0.0655,
+      "token_f1": 0.1802,
+      "reference_protocol": "Maximum score across available reference answers"
+    },
+    "citation_quality": {
+      "questions_with_citations": 9,
+      "citation_presence_rate": 0.0225,
+      "answers_with_all_citation_ids_resolved": 7,
+      "citation_reference_validity": 0.7778,
+      "citation_invalid_rate": 0.2222,
+      "valid_citation_ids": 15,
+      "invalid_citation_ids": 9,
+      "citation_id_level_validity": 0.625,
+      "semantic_support_automatically_verified": false
+    },
+    "abstention": {
+      "dataset_unanswerable_questions": 49,
+      "correct_dataset_abstentions": 49,
+      "dataset_abstention_recall": 1.0,
+      "answerable_questions": 351,
+      "answerable_questions_abstained": 0,
+      "answerable_abstention_rate": 0.0
+    },
+    "evidence_coverage": {
+      "questions_with_gold_evidence": 343,
+      "questions_with_gold_evidence_in_context": 138,
+      "selected_context_evidence_hit_rate": 0.4023,
+      "mean_selected_context_gold_evidence_recall": 0.305
+    },
+    "context_statistics": {
+      "mean_selected_sources": 2.095,
+      "mean_context_tokens": 295.685
+    },
+    "comparison_status": "NOT_DIRECTLY_COMPARABLE",
+    "baseline_source": "Previously recorded aggregate metrics. Original baseline generation and summary JSON files are unavailable in the current Kaggle session."
+  },
+  "protocol_validation": {
+    "hybrid_generation_matches_summary": true,
+    "full_question_coverage": true,
+    "unique_question_indices": true,
+    "complete_question_index_range": true,
+    "generation_status_counts_match_total": true,
+    "historical_baseline_question_count": 400,
+    "baseline_and_hybrid_same_question_count": false,
+    "baseline_question_level_alignment_independently_verified": false,
+    "direct_baseline_comparison_performed": false
+  },
+  "evaluation_notes": [
+    "The hybrid experiment uses all eligible QASPER questions.",
+    "The current hybrid results are loaded from the full-training Kaggle output directory.",
+    "The historical baseline was evaluated on 400 questions, whereas the current hybrid experiment uses 2,593 questions.",
+    "Historical baseline metrics are retained for documentation but are not directly compared with current hybrid metrics.",
+    "A valid baseline comparison requires rerunning the original baseline on the same 2,593 questions using the same evaluation protocol.",
+    "EM and F1 use maximum scores across available reference answers.",
+    "Citation reference validity measures whether citation IDs resolve to selected sources, not semantic support.",
+    "Semantic citation support requires manual or automated NLI review.",
+    "Dataset-labelled unanswerable questions are assigned DATASET_UNANSWERABLE and do not measure independent model abstention capability.",
+    "Evidence coverage is based on selected gold chunk IDs. It does not establish complete gold evidence text retention.",
+    "Metric values are descriptive. Statistical significance has not been established.",
+    "No retrieval, generation, or model inference is performed in this reporting section."
+  ]
+}
