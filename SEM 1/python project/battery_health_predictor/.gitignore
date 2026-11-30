@@ -1,0 +1,83 @@
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.pyo
+*.pyd
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.conda/
+conda-env/
+
+# ── Jupyter / IPython ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+# Note: do NOT add *.ipynb if you want to include the notebook in the repo.
+# Comment out the line above if you want to push the notebook.
+
+# ── IDE / editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Testing / coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ── Streamlit ─────────────────────────────────────────────────────────────────
+.streamlit/secrets.toml
+# Keep .streamlit/config.toml if you add one (do not exclude the whole folder)
+
+# ── Temporary / output files ──────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+*.orig
+
+# ── Large dataset files (not needed in repo — keep model artifacts) ───────────
+# The raw XJTU CSV is large and not required to run the app.
+xjtu-2024-cycles.csv
+*.csv.gz
+*.parquet
+
+# ── Compressed archives ───────────────────────────────────────────────────────
+*.zip
+*.tar.gz
+*.tar.bz2
+
+# ── DO NOT EXCLUDE model artifacts in models/ ─────────────────────────────────
+# models/*.pkl  <-- intentionally NOT excluded
+# plots/*.png   <-- intentionally NOT excluded
+# model_comparison.csv, feature_importance.csv, metadata.json
+#   are small files needed by the app and are intentionally NOT excluded.
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+desktop.ini
